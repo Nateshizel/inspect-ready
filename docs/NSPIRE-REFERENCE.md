@@ -30,7 +30,7 @@ Unit (the home), Inside (common areas and building systems), Outside (site and b
 | Moderate | 30 days | 30 days | Fail |
 | Low | 60 days | Not required | Pass |
 
-In public housing and multifamily, owners upload proof of 24-hour fixes within 72 hours total.
+In public housing and multifamily, owners fix Life-Threatening and Severe items within 24 hours, then certify with evidence within 2 business days after that deadline (24 CFR 5.711(c)(1)). Corrected Dec 8, 2026; earlier versions said 72 hours.
 Sources: 24 CFR 5.711 (https://www.ecfr.gov/current/title-24/subtitle-A/part-5/subpart-G/section-5.711), HUD terms and definitions (https://hud.gov/program_offices/public_indian_housing/reac/nspire/terms-and-definitions), HUD OIG July 2026 (https://hudoig.gov/sites/default/files/2026-07/2026-oe-0802_508.pdf).
 Individual standards can set exceptions, so store timeframes per deficiency.
 

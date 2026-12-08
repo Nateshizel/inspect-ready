@@ -74,12 +74,12 @@ export const HANDWRITTEN: Question[] = [
     source: '24 CFR 5.711',
   },
   {
-    id: 'proof-72', program: 'public', scenario: 'After the inspection',
-    prompt: 'In public housing and multifamily, owners must upload proof of 24-hour fixes within how long in total?',
-    options: ['24 hours', '48 hours', '72 hours', '7 days'],
-    correct: 2,
-    explain: 'Owners fix Life-Threatening and Severe items in 24 hours, then certify with evidence, for 72 hours in total.',
-    source: 'HUD OIG, July 2026',
+    id: 'proof-2bd', program: 'public', scenario: 'After the inspection',
+    prompt: 'In public housing and multifamily, after the 24-hour fix deadline, how long does the owner have to send proof of the fix?',
+    options: ['24 hours', '2 business days', '72 hours', '7 days'],
+    correct: 1,
+    explain: 'Owners fix Life-Threatening and Severe items within 24 hours, then certify with evidence within 2 business days after that deadline. Over a weekend that can be more than 72 hours.',
+    source: '24 CFR 5.711(c)(1)',
   },
   {
     id: 'elevator-area', scenario: 'Building systems',
@@ -99,7 +99,7 @@ export type Card = { id: string; front: string; back: string; more?: string; sou
 
 const TIMEFRAMES: Card[] = [
   { id: 'tf-severe-hcv', front: 'A Severe deficiency is found in a voucher unit. How long to fix it?', back: '30 days', more: 'In public housing and multifamily, Severe items must be fixed within 24 hours.', source: '24 CFR 5.711; HUD NSPIRE terms' },
-  { id: 'tf-gfci', front: 'Outlets within how many feet of a water source need GFCI protection?', back: '6 feet', more: 'Required in the Unit, Inside, and Outside areas.', source: '24 CFR 5.703' },
+  { id: 'tf-gfci', front: 'Inside a unit, outlets within how many feet of a water source need GFCI protection?', back: '6 feet', more: 'Unit and Inside: measured from the center of the sink, tub, shower, faucet, or toilet in the same room. Outside: every outlet needs GFCI, with no distance rule.', source: '24 CFR 5.703; NSPIRE GFCI or AFCI standard V3.0' },
   { id: 'tf-areas', front: 'Name the three NSPIRE inspectable areas.', back: 'Unit, Inside, Outside', more: 'Inside covers common areas and building systems. Outside covers the site and building envelope.', source: 'NSPIRE final rule' },
   { id: 'tf-low-hcv', front: 'Does a Low deficiency fail a voucher inspection?', back: 'No, it passes', more: 'In public housing and multifamily, Low items must still be fixed within 60 days.', source: 'NSPIRE standards notice' },
   { id: 'tf-deadline', front: 'What is the NSPIRE deadline for voucher programs?', back: 'February 1, 2027', more: 'Smoke and carbon monoxide alarm standards already apply.', source: 'PIH 2026-18' },
