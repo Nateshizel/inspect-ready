@@ -30,7 +30,11 @@ export type RawDeficiency = {
   page: number;
 };
 
-export type Deficiency = RawDeficiency & { source: SourceRef };
+export type Deficiency = RawDeficiency & {
+  source: SourceRef;
+  /** Shown when this record differs from HUD's HCV checklist, and why. */
+  note?: string;
+};
 
 export type Standard = {
   id: string;

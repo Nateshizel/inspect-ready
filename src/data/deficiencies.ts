@@ -6,10 +6,28 @@ import { HCV_DEFICIENCIES } from './generated/hcvDeficiencies';
 const CHECKLIST_SOURCE = 'HUD NSPIRE HCV/PBV Inspection Checklist (OMB 2577-0289)';
 const CHECKLIST_VERIFIED = '2026-12-08';
 
-export const DEFICIENCIES: Deficiency[] = HCV_DEFICIENCIES.map((d) => ({
-  ...d,
-  source: { title: CHECKLIST_SOURCE, locator: `page ${d.page}`, verified: CHECKLIST_VERIFIED },
-}));
+/**
+ * Rows where HUD's HCV checklist and the NSPIRE standards (V3.0) disagree. Nathan chose on Dec 8, 2026
+ * to follow the standards. For vouchers the result is the same (fail); public housing deadlines change.
+ */
+const STANDARD_OVERRIDES: Record<string, { hcv: Deficiency['hcv']; note: string; source: string }> = {
+  'door-entry-3': {
+    hcv: { unit: 'M', inside: 'M' },
+    note: 'HUD\'s HCV checklist lists this as Severe in the Unit. The NSPIRE Entry Door standard (V3.0) says Moderate, and the app follows the standard.',
+    source: 'NSPIRE Door - Entry standard V3.0',
+  },
+  'sprinkler-assembly-2': {
+    hcv: { unit: 'LT', inside: 'LT', outside: 'LT' },
+    note: 'HUD\'s HCV checklist lists this for Unit and Inside only. The NSPIRE Sprinkler Assembly standard (V3.0) also includes Outside, and the app follows the standard.',
+    source: 'NSPIRE Sprinkler Assembly standard V3.0',
+  },
+};
+
+export const DEFICIENCIES: Deficiency[] = HCV_DEFICIENCIES.map((d) => {
+  const o = STANDARD_OVERRIDES[d.id];
+  if (o) return { ...d, hcv: o.hcv, note: o.note, source: { title: o.source, url: 'https://www.hud.gov/reac/nspire-standards', verified: '2026-12-08' } };
+  return { ...d, source: { title: CHECKLIST_SOURCE, locator: `page ${d.page}`, verified: CHECKLIST_VERIFIED } };
+});
 
 export const DEFICIENCY_BY_ID: Record<string, Deficiency> = Object.fromEntries(DEFICIENCIES.map((d) => [d.id, d]));
 

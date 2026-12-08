@@ -22,7 +22,7 @@ export default function StandardScreen() {
     if (l) { lessonHref = `/lesson/${cat.id}/${l.id}`; break; }
   }
   const nonScored = s.deficiencies.filter((d) => isNonScored(d.id));
-  const pages = [...new Set(s.deficiencies.map((d) => d.page))].join(', ');
+  const pages = [...new Set(s.deficiencies.filter((d) => !d.note).map((d) => d.page))].join(', ');
   const verified = s.deficiencies[0].source.verified;
 
   return (

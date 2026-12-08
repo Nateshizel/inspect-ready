@@ -47,6 +47,7 @@ export function DeficiencyRow({ d, onPress, showStandard, first }: { d: Deficien
       {showStandard && <Txt size={12} weight="700" color={c.primary}>{d.standard}</Txt>}
       <Txt size={15}>{d.text}</Txt>
       <AreaSeverities d={d} />
+      {d.note ? <Txt size={12} muted>Note: {d.note}</Txt> : null}
     </View>
   );
   return onPress ? <Pressable accessibilityRole="button" onPress={onPress}>{body}</Pressable> : body;

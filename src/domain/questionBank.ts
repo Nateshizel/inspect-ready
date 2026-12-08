@@ -18,6 +18,8 @@ export type Question = {
 };
 
 const SEV_OPTIONS = SEVERITIES.map((s) => SEVERITY_NAME[s]);
+/** "Title, page 3" or just the title when there is no page. */
+export const sourceText = (d: Deficiency) => (d.source.locator ? `${d.source.title}, ${d.source.locator}` : d.source.title);
 const shortText = (t: string) => t.replace(/\.$/, '');
 
 /** "What severity is this deficiency in the <area>?" One question per deficiency and area. */
@@ -35,7 +37,7 @@ export function severityQuestions(defs: Deficiency[]): Question[] {
         options: SEV_OPTIONS,
         correct: SEVERITIES.indexOf(sev),
         explain: `HUD lists it as ${SEVERITY_NAME[sev]} in the ${AREA_NAME[area]} area. Vouchers: ${tf.fails ? `fail, fix within ${tf.label}` : 'passes, no deadline'}. Public housing: fix within ${timeframe('public', sev).label}.${d.affirmative.includes(area) ? ' It is also an affirmative habitability requirement.' : ''}`,
-        source: `${d.source.title}, ${d.source.locator}`,
+        source: sourceText(d),
         standardId: d.standardId,
       });
     }
@@ -58,7 +60,7 @@ export function passFailQuestions(defs: Deficiency[]): Question[] {
       options: ['Pass', 'Fail'],
       correct: pass ? 0 : 1,
       explain: `It is ${SEVERITY_NAME[sev]}. In the voucher program only Low deficiencies pass.`,
-      source: `${d.source.title}, ${d.source.locator}`,
+      source: sourceText(d),
       standardId: d.standardId,
       program: 'hcv',
     });
@@ -83,7 +85,7 @@ export function publicTimeframeQuestions(defs: Deficiency[]): Question[] {
       options: PH_OPTIONS,
       correct: PH_OPTIONS.indexOf(tf.label),
       explain: `It is ${SEVERITY_NAME[sev]}. In public housing and multifamily: Life-Threatening and Severe 24 hours, Moderate 30 days, Low 60 days.`,
-      source: `${d.source.title}, ${d.source.locator}; 24 CFR 5.711`,
+      source: `${sourceText(d)}; 24 CFR 5.711`,
       standardId: d.standardId,
       program: 'public',
     });
