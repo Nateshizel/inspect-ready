@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audio lesson</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#163667}a:hover{color:#102A52}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0F0F0; font-family: Inter, system-ui, sans-serif; color: #0C0C0C; display: flex; flex-direction: column; overflow: hidden">
+<header style="padding: 52px 20px 4px; display: flex; justify-content: space-between; align-items: center">
+<a href="Main.dc.html" style="font-size: 15px; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center">‹ Home</a>
+<span style="font-size: 13px; color: #194862">Audio lesson</span>
+</header>
+<main style="flex: 1; overflow: hidden; padding: 4px 20px 12px; display: flex; flex-direction: column; gap: 14px">
+<section style="background: #163667; color: #FFFFFF; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 600; opacity: 0.9">LESSON 4 · 4 MIN</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 21px; line-height: 1.25">Smoke alarms: placement and testing</h1>
+<svg aria-hidden="true" width="100%" height="30" viewBox="0 0 320 40" preserveAspectRatio="none"><g fill="#FFFFFF"><rect x="0" y="16" width="6" height="8" rx="3"/><rect x="12" y="10" width="6" height="20" rx="3"/><rect x="24" y="4" width="6" height="32" rx="3"/><rect x="36" y="12" width="6" height="16" rx="3"/><rect x="48" y="6" width="6" height="28" rx="3"/><rect x="60" y="14" width="6" height="12" rx="3"/><rect x="72" y="8" width="6" height="24" rx="3"/><rect x="84" y="2" width="6" height="36" rx="3"/><rect x="96" y="12" width="6" height="16" rx="3"/><rect x="108" y="8" width="6" height="24" rx="3"/></g><g fill="#337AB7"><rect x="120" y="14" width="6" height="12" rx="3"/><rect x="132" y="6" width="6" height="28" rx="3"/><rect x="144" y="10" width="6" height="20" rx="3"/><rect x="156" y="16" width="6" height="8" rx="3"/><rect x="168" y="4" width="6" height="32" rx="3"/><rect x="180" y="12" width="6" height="16" rx="3"/><rect x="192" y="8" width="6" height="24" rx="3"/><rect x="204" y="14" width="6" height="12" rx="3"/><rect x="216" y="6" width="6" height="28" rx="3"/><rect x="228" y="10" width="6" height="20" rx="3"/><rect x="240" y="16" width="6" height="8" rx="3"/><rect x="252" y="8" width="6" height="24" rx="3"/><rect x="264" y="12" width="6" height="16" rx="3"/><rect x="276" y="4" width="6" height="32" rx="3"/><rect x="288" y="14" width="6" height="12" rx="3"/><rect x="300" y="10" width="6" height="20" rx="3"/><rect x="312" y="16" width="6" height="8" rx="3"/></g></svg>
+<div style="display: flex; justify-content: space-between; font-size: 12px; opacity: 0.9"><span>1:32</span><span>4:00</span></div>
+<div style="display: flex; justify-content: center; align-items: center; gap: 22px">
+<button aria-label="Back 15 seconds" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #337AB7; background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 600">-15</button>
+<button onClick="{{toggle}}" aria-label="{{playLabel}}" style="width: 64px; height: 64px; border-radius: 32px; border: 0; background: #FFFFFF; color: #163667; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#163667"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></sc-if>
+<sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#163667"><path d="M8 5l11 7-11 7z"/></svg></sc-if>
+</button>
+<button aria-label="Forward 15 seconds" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #337AB7; background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 600">+15</button>
+<button onClick="{{cycleSpeed}}" aria-label="Playback speed" style="min-width: 48px; height: 44px; border-radius: 22px; border: 1px solid #337AB7; background: transparent; color: #FFFFFF; font-size: 13px; font-weight: 600">{{speed}}</button>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px">In this lesson</h2>
+<div style="background: #FFFFFF; border: 1px solid #D6DADD; border-radius: 14px; display: flex; flex-direction: column">
+<div style="display: flex; gap: 12px; padding: 11px 14px; border-bottom: 1px solid #E4E7EA"><span style="font-size: 13px; color: #194862; width: 34px">0:00</span><span style="font-size: 14px">Why it is an affirmative requirement</span></div>
+<div style="display: flex; gap: 12px; padding: 11px 14px; border-bottom: 1px solid #E4E7EA; background: #DFF2FD"><span style="font-size: 13px; color: #163667; width: 34px; font-weight: 600">0:45</span><span style="font-size: 14px; font-weight: 600">Where alarms go: NFPA 72 placement</span></div>
+<div style="display: flex; gap: 12px; padding: 11px 14px; border-bottom: 1px solid #E4E7EA"><span style="font-size: 13px; color: #194862; width: 34px">2:00</span><span style="font-size: 14px">How to test: sound or visual alarm</span></div>
+<div style="display: flex; gap: 12px; padding: 11px 14px"><span style="font-size: 13px; color: #194862; width: 34px">3:10</span><span style="font-size: 14px">What counts as a deficiency</span></div>
+</div>
+</section>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="Test.dc.html" style="min-height: 48px; border-radius: 12px; background: #163667; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">Quiz me on this</a>
+<a href="Video.dc.html" style="min-height: 48px; border-radius: 12px; border: 1px solid #163667; background: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">Watch the video</a>
+</div>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 15px; color: #194862">Up next</h2>
+<div style="display: flex; justify-content: space-between; font-size: 14px; padding: 6px 0"><span>5 · Carbon monoxide alarms</span><span style="color: #194862">4 min</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; padding: 6px 0"><span>6 · GFCI outlets near water</span><span style="color: #194862">3 min</span></div>
+</section>
+</main>
+<nav aria-label="Main" style="display: flex; justify-content: space-around; align-items: center; height: 76px; border-top: 1px solid #D6DADD; background: #FFFFFF; padding-bottom: 10px; box-sizing: border-box">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="Lessons.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #163667; font-size: 11px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>Learn</a>
+<a href="Flashcards.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Cards</a>
+<a href="Test.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>Tests</a>
+<a href="Print.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const SPEEDS = ['1x', '1.25x', '1.5x', '2x'];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { playing: false, s: 0 };
+  }
+  renderVals() {
+    const st = this.state;
+    return {
+      playing: st.playing,
+      paused: !st.playing,
+      playLabel: st.playing ? 'Pause' : 'Play',
+      speed: SPEEDS[st.s],
+      toggle: () => this.setState({ playing: !st.playing }),
+      cycleSpeed: () => this.setState({ s: (st.s + 1) % SPEEDS.length })
+    };
+  }
+}
+</script>
+</body>
+</html>

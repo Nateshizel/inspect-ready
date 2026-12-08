@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lessons</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#163667}a:hover{color:#102A52}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0F0F0; font-family: Inter, system-ui, sans-serif; color: #0C0C0C; display: flex; flex-direction: column; overflow: hidden">
+<sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+<header style="padding: 52px 20px 10px; display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Lessons</h1>
+<span style="font-size: 14px; color: #194862">73 bite-size lessons in 12 groups. Simple words first, then what the inspector checks.</span>
+<label style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #CCCCCC; border-radius: 12px; padding: 0 12px; min-height: 44px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#194862" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span style="position: absolute; left: -9999px">Search lessons</span><input placeholder="Search a standard, like Window" style="border: 0; outline: none; flex: 1; font-size: 15px; font-family: Inter, sans-serif; background: transparent; color: #0C0C0C"></label>
+</header>
+<main style="flex: 1; overflow-y: auto; padding: 4px 20px 16px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<button onClick="{{c.open}}" style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #D6DADD; border-radius: 14px; padding: 12px 14px; min-height: 64px; text-align: left; font-family: Inter, sans-serif; color: #0C0C0C">
+<span style="width: 34px; height: 34px; border-radius: 10px; background: {{c.badgeBg}}; color: {{c.badgeFg}}; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{c.num}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 600">{{c.name}}</span><span style="font-size: 12px; color: #194862">{{c.blurb}}</span></span>
+<span style="font-size: 12px; color: #194862; white-space: nowrap">{{c.done}}/{{c.total}}</span>
+</button>
+</sc-for>
+</main>
+</sc-if>
+<sc-if value="{{showCat}}" hint-placeholder-val="{{ false }}">
+<header style="padding: 52px 20px 10px; display: flex; flex-direction: column; gap: 6px">
+<button onClick="{{toList}}" style="align-self: flex-start; min-height: 44px; border: 0; background: transparent; padding: 0; font-size: 15px; font-weight: 600; color: #163667; font-family: Inter, sans-serif">‹ All lessons</button>
+<span style="font-size: 12px; font-weight: 600; color: #194862">GROUP {{cat.num}} · {{cat.total}} LESSONS</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">{{cat.name}}</h1>
+<span style="font-size: 15px; line-height: 1.45">{{cat.blurb}}</span>
+</header>
+<main style="flex: 1; overflow-y: auto; padding: 4px 20px 16px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{lessons}}" as="l" hint-placeholder-count="6">
+<button onClick="{{l.open}}" style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #D6DADD; border-radius: 14px; padding: 12px 14px; min-height: 60px; text-align: left; font-family: Inter, sans-serif; color: #0C0C0C">
+<span style="width: 26px; height: 26px; border-radius: 13px; border: 2px solid #163667; background: {{l.dotBg}}; color: {{l.dotFg}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box">{{l.mark}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 600">{{l.n}}</span><span style="font-size: 12px; color: #194862">{{l.where}}</span></span>
+</button>
+</sc-for>
+</main>
+</sc-if>
+<sc-if value="{{showLesson}}" hint-placeholder-val="{{ false }}">
+<header style="padding: 52px 20px 6px; display: flex; flex-direction: column; gap: 6px">
+<button onClick="{{toCat}}" style="align-self: flex-start; min-height: 44px; border: 0; background: transparent; padding: 0; font-size: 15px; font-weight: 600; color: #163667; font-family: Inter, sans-serif">‹ {{cat.name}}</button>
+<span style="font-size: 12px; font-weight: 600; color: #194862">LESSON {{lessonNum}} OF {{cat.total}}</span>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.2">{{lesson.n}}</h1>
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: #163667; background: #DFF2FD; border-radius: 8px; padding: 4px 8px">{{lesson.where}}</span>
+</header>
+<main style="flex: 1; overflow-y: auto; padding: 8px 20px 16px; display: flex; flex-direction: column; gap: 12px">
+<section style="background: #FFFFFF; border: 1px solid #D6DADD; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: #163667">THE SIMPLE VERSION</span>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px; line-height: 1.4; font-weight: 500">{{lesson.s}}</p>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #D6DADD; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: #B4490F">WHAT THE INSPECTOR CHECKS</span>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">{{lesson.c}}</p>
+</section>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<a href="Audio.dc.html" style="min-height: 48px; border-radius: 12px; border: 1px solid #CCCCCC; background: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Listen</a>
+<a href="Video.dc.html" style="min-height: 48px; border-radius: 12px; border: 1px solid #CCCCCC; background: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Watch</a>
+<a href="Flashcards.dc.html" style="min-height: 48px; border-radius: 12px; border: 1px solid #CCCCCC; background: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Cards</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{toggleDone}}" style="min-height: 50px; border-radius: 12px; border: 1px solid #163667; background: {{doneBg}}; color: {{doneFg}}; font-size: 15px; font-weight: 600; font-family: Inter, sans-serif">{{doneLabel}}</button>
+<button onClick="{{nextLesson}}" style="min-height: 50px; border-radius: 12px; border: 0; background: #163667; color: #FFFFFF; font-size: 15px; font-weight: 600; font-family: Inter, sans-serif">{{nextLabel}}</button>
+</div>
+<span style="font-size: 12px; color: #194862">Source: HUD NSPIRE standards and 24 CFR part 5, subpart G. Study aid only, not official HUD guidance.</span>
+</main>
+</sc-if>
+<nav aria-label="Main" style="display: flex; justify-content: space-around; align-items: center; height: 76px; border-top: 1px solid #D6DADD; background: #FFFFFF; padding-bottom: 10px; box-sizing: border-box">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="Lessons.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #163667; font-size: 11px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>Learn</a>
+<a href="Flashcards.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Cards</a>
+<a href="Test.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>Tests</a>
+<a href="Print.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const C = [
+ { name: 'Start here', blurb: 'What NSPIRE is and the big rules every inspector uses.', L: [
+  ['What is NSPIRE?', '', 'NSPIRE is the rulebook HUD uses to check that homes paid for with government help are safe and work right.', 'It covers public housing, multifamily, and voucher homes. One rulebook for all of them.'],
+  ['The three places you check', '', 'You check three places: inside the home (Unit), inside the building but outside the home (Inside), and outside the building (Outside).', 'Every standard tells you which of the three places it covers.'],
+  ['How bad is it? Four levels', '', 'Every problem gets a label: Life-Threatening, Severe, Moderate, or Low. Life-Threatening is the worst.', 'The label decides how fast the problem must be fixed.'],
+  ['How fast it must be fixed', '', 'Life-Threatening: 24 hours. Severe: 24 hours in public housing, 30 days for vouchers. Moderate: 30 days. Low: 60 days in public housing, and it passes for vouchers.', 'Always know which program the home is in before you judge the timeframe.'],
+  ['Must-have items', '', 'Some things must be in every home, like smoke alarms, hot and cold water, and safe outlets near water.', 'These are called affirmative requirements. If one is missing, it is a problem even when nothing is broken.'],
+  ['How to read a standard', '', 'Each standard tells you what the item is for, what problems to look for, and how serious each problem is.', 'Read the deficiency criteria word for word. Do not guess.']
+ ]},
+ { name: 'Fire and life safety', blurb: 'Things that warn people, stop fires, and help everyone get out.', L: [
+  ['Smoke alarm', 'UI', 'A smoke alarm beeps loud when there is smoke, so people wake up and get out.', 'Is it there, in the right spot, not covered, and does it sound or flash when tested?'],
+  ['Carbon monoxide alarm', 'UI', 'Carbon monoxide is a gas you cannot see or smell. This alarm warns you before it makes you sick.', 'Is it there where required, not blocked, and does it alarm when tested?'],
+  ['Fire extinguisher', 'UIO', 'A fire extinguisher sprays stuff that puts out small fires.', 'Is it where it belongs, ready to use, and not damaged?'],
+  ['Sprinkler assembly', 'UIO', 'Sprinklers on the ceiling spray water if there is a fire.', 'Look for sprinkler heads that are painted over, blocked, damaged, or leaking.'],
+  ['Door: fire labeled', 'UIO', 'Some doors are built to slow a fire down. They have a special label.', 'Does it close and latch by itself? Any holes or damage?'],
+  ['Exit sign', 'IO', 'Exit signs light up to show the way out.', 'Is it there where needed, lit, and easy to see?'],
+  ['Fire escape', 'O', 'A fire escape is an outside stair or ladder for getting out during a fire.', 'Is it blocked, broken, or missing parts?'],
+  ['Egress', 'UI', 'Egress means a way out. Every home needs a clear way to get out in an emergency.', 'Is the path or exit window blocked or hard to open?'],
+  ['Flammable and combustible items', 'UIO', 'Things that burn easily, like gas cans or oily rags, must stay away from heat.', 'Are they stored near heaters, stoves, or water heaters?'],
+  ['Call-for-aid system', 'UI', 'A call-for-aid is a cord or button people pull to get help, often in senior housing.', 'Does it work? Is it blocked or tied up where no one can reach it?']
+ ]},
+ { name: 'Electricity and lights', blurb: 'Power and light that are safe to touch and use.', L: [
+  ['Wires, outlets, and switches', 'UIO', 'Wires, outlets, and switches carry power. They must be covered so no one gets shocked.', 'Look for bare wires, missing cover plates, burn marks, and outlets that do not work.'],
+  ['GFCI and AFCI protection', 'UIO', 'GFCI and AFCI are safety switches. They shut power off fast to stop shocks and fires.', 'Outlets within 6 feet of water need GFCI. Press test, then reset. Does it trip?'],
+  ['Service panel', 'UIO', 'The service panel is the box of breakers that controls power for the home.', 'Can you reach it? Any open slots, missing covers, or burn marks?'],
+  ['Minimum outlets and lighting', 'U', 'Every room people live in needs two working outlets, or one outlet and a light fixed to the wall or ceiling.', 'Count the outlets and lights in each room people live in.'],
+  ['Interior lighting', 'UI', 'Lights inside must turn on and be safely attached.', 'Do they work? Any hanging, broken, or missing parts?'],
+  ['Exterior lighting', 'O', 'Outside lights help people see at night and stay safe.', 'Do they work, and are they attached?'],
+  ['Backup lighting', 'IO', 'Backup lights turn on when the power goes out, so people can find the exit.', 'Do they turn on when tested?']
+ ]},
+ { name: 'Water, gas, and leaks', blurb: 'Water should stay in pipes. Gas should never leak.', L: [
+  ['Water leaks', 'UIO', 'Water should stay inside pipes. Drips and puddles cause mold and damage.', 'Look under sinks, around toilets, and on ceilings for drips or stains.'],
+  ['Gas or oil leaks', 'UIO', 'A gas leak can catch fire or make people sick. It is very dangerous.', 'Smell for gas and look for oil leaks. Report a gas smell right away.'],
+  ['Sewage leaks', 'UIO', 'Sewage is dirty water from toilets and drains. It must never leak out.', 'Look and smell for backups, overflows, or broken sewer pipes.'],
+  ['Drains', 'UIO', 'Drains carry water away. They should not be clogged or broken.', 'Does water drain? Are covers or pipes missing or broken?'],
+  ['Water heater', 'UIO', 'The water heater makes hot water. It needs safety parts so it does not burst.', 'Check for leaks, the pressure relief valve and its pipe, and safe venting.']
+ ]},
+ { name: 'Heating, air, and venting', blurb: 'Keeping air warm, cool, and fresh.', L: [
+  ['Heating and cooling (HVAC)', 'UI', 'HVAC means heating and cooling. Homes must stay warm enough in cold months.', 'Is there a permanent heater that works? Is it damaged or unsafe?'],
+  ['Ventilation', 'UI', 'Fans and vents push wet or smelly air out, like in bathrooms.', 'Does the fan or window work? Is the vent blocked?'],
+  ['Dryer exhaust vent', 'UIO', 'A dryer vent carries hot, linty air outside. Lint can start fires.', 'Is the vent connected, not crushed, and not stuffed with lint?'],
+  ['Chimney', 'UIO', 'A chimney lets smoke from a fireplace go outside.', 'Look for cracks, missing pieces, or blockages.']
+ ]},
+ { name: 'Kitchen and bathroom', blurb: 'The rooms where people cook, clean, and wash.', L: [
+  ['Cooking appliance', 'UI', 'Every kitchen needs a stove or another way to cook food.', 'Do the burners and oven work? Any missing knobs or gas smells?'],
+  ['Refrigerator', 'UI', 'The fridge keeps food cold so it does not spoil.', 'Does it stay cold? Do the doors seal?'],
+  ['Food preparation area', 'UI', 'There must be a clean, safe space to make food.', 'Is the counter there and in one piece?'],
+  ['Cabinets and storage', 'UI', 'Cabinets hold food and dishes. They should be safe to use.', 'Are doors, drawers, or shelves missing or broken?'],
+  ['Sink', 'UI', 'Sinks need hot and cold running water and must drain.', 'Do both taps work? Does it drain? Any leaks?'],
+  ['Toilet', 'UI', 'Every home needs a working toilet in a private room.', 'Does it flush? Is it loose, cracked, or leaking?'],
+  ['Bathtub and shower', 'UI', 'People need a working tub or shower to wash.', 'Does water run and drain? Any cracks or leaks?'],
+  ['Grab bar', 'UI', 'Grab bars give people something to hold so they do not slip.', 'Is it loose or broken?']
+ ]},
+ { name: 'Walls, floors, doors, windows', blurb: 'The parts of a home you see and touch every day.', L: [
+  ['Interior walls', 'UI', 'Walls inside should be solid, with no big holes.', 'Look for holes, bulges, or loose pieces.'],
+  ['Ceiling', 'UI', 'Ceilings should stay up and stay dry.', 'Look for holes, sagging, or water stains.'],
+  ['Floor', 'UI', 'Floors should be flat and strong so people do not trip or fall through.', 'Look for soft spots, holes, or missing pieces.'],
+  ['Entry door', 'UI', 'The front door keeps a home safe and locked.', 'Does it close, latch, and lock?'],
+  ['Other doors', 'UIO', 'Doors like bedroom and closet doors should open and close the right way.', 'Is it damaged, missing, or unable to close?'],
+  ['Window', 'UIO', 'Windows let in light and air, and they must lock.', 'Does it open, close, and lock? Is the glass cracked or broken?'],
+  ['Garage door', 'UIO', 'Garage doors are big and heavy. They must work safely.', 'Does it open and close? Is it damaged?']
+ ]},
+ { name: 'Stairs, rails, and trips', blurb: 'Stopping trips, slips, and falls.', L: [
+  ['Steps and stairs', 'UIO', 'Steps must be strong and even so no one falls.', 'Look for loose, broken, or missing steps.'],
+  ['Handrail', 'UIO', 'A handrail is what you hold when you walk up and down stairs.', 'Is it there when needed and tightly attached?'],
+  ['Guardrail', 'UIO', 'A guardrail stops people from falling off high edges, like balconies.', 'Is it there where needed, strong, and not loose?'],
+  ['Trip hazard', 'UIO', 'A trip hazard is anything that sticks up and can make you fall.', 'Look for raised edges in floors and walkways.'],
+  ['Sharp edges', 'UIO', 'Sharp edges can cut people.', 'Look for broken metal, glass, or rough edges people could touch.']
+ ]},
+ { name: 'Health hazards', blurb: 'Things that can make people sick.', L: [
+  ['Mold-like substance', 'UI', 'Mold is a fuzzy growth that comes from wetness. It can make people sick.', 'Look for spots on walls and ceilings, then find the water causing it.'],
+  ['Infestation', 'UIO', 'Infestation means bugs or rodents living in the home, like roaches or mice.', 'Look for live bugs, droppings, or chewed holes.'],
+  ['Lead-based paint hazards', 'UIO', 'Paint from before 1978 may have lead. Lead dust is very harmful to kids.', 'In older homes, look for peeling, chipping, or cracking paint.'],
+  ['Litter', 'IO', 'Trash lying around brings pests and can hurt people.', 'Look for garbage piled up in hallways or outside.']
+ ]},
+ { name: 'Building structure', blurb: 'The bones of the building and big shared systems.', L: [
+  ['Structural system', 'UIO', 'The structure is the building skeleton. It holds everything up.', 'Look for big cracks, leaning, or sagging.'],
+  ['Foundation', 'UIO', 'The foundation is the base the building sits on.', 'Look for large cracks, crumbling, or water getting in.'],
+  ['Roof', 'O', 'The roof keeps rain out.', 'Look for missing pieces, holes, or clogged gutters.'],
+  ['Exterior walls', 'O', 'Outside walls protect the building from weather.', 'Look for holes, cracks, or missing siding.'],
+  ['Elevator', 'I', 'An elevator carries people between floors.', 'Does it work, and do the doors open and close safely?'],
+  ['Trash chute', 'I', 'A trash chute is a tube that drops garbage to a bin below.', 'Does the door close? Is it clogged?']
+ ]},
+ { name: 'Outside and grounds', blurb: 'Everything around the building.', L: [
+  ['Address and signs', 'O', 'Building numbers help mail carriers and firefighters find the right place.', 'Are the numbers there and easy to read?'],
+  ['Fence and gate', 'O', 'Fences and gates keep areas safe, like pools.', 'Are they broken or missing pieces?'],
+  ['Parking lot', 'O', 'Parking lots should be safe to walk and drive on.', 'Look for big potholes and standing water.'],
+  ['Roads and driveways', 'O', 'Roads and driveways on the property should be safe to drive on.', 'Look for big holes or broken pavement.'],
+  ['Retaining wall', 'O', 'A retaining wall holds back dirt on a slope.', 'Is it leaning, cracked, or falling apart?'],
+  ['Sidewalks and ramps', 'O', 'Paths and ramps should be smooth so people can walk and roll safely.', 'Look for cracks, raised edges, or broken pieces.'],
+  ['Site drainage', 'O', 'Rain should flow away from the building, not sit in big puddles.', 'Look for standing water or washed-out ground.']
+ ]},
+ { name: 'How inspections work', blurb: 'What happens before, during, and after.', L: [
+  ['Vouchers vs public housing', '', 'Voucher homes pass or fail. Public housing and multifamily properties get a score.', 'Know which program you are inspecting before you start.'],
+  ['Before you start', '', 'Know the address and the program, and bring your tools, like an outlet tester.', 'Plan your path through the Unit, Inside, and Outside.'],
+  ['After the inspection', '', 'Owners get a list of problems and must fix them on time.', 'In public housing and multifamily, owners upload proof of 24-hour fixes within 72 hours.'],
+  ['From HQS to NSPIRE', '', 'HQS was the old voucher rulebook. NSPIRE replaces it, with a deadline of February 1, 2027.', 'Learn the new must-have items, like GFCI outlets near water.']
+ ]}
+];
+const AREA = { U: 'Unit', I: 'Inside', O: 'Outside' };
+const where = (a) => a ? a.split('').map((k) => AREA[k]).join(' · ') : 'Basics';
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const done = {};
+    C[0].L.forEach((_, j) => { done['0-' + j] = true; });
+    [0, 1, 2].forEach((j) => { done['1-' + j] = true; });
+    this.state = { cat: null, les: null, done };
+  }
+  renderVals() {
+    const s = this.state;
+    const cats = C.map((c, i) => {
+      const d = c.L.filter((_, j) => s.done[i + '-' + j]).length;
+      const full = d === c.L.length;
+      return { num: i + 1, name: c.name, blurb: c.blurb, total: c.L.length, done: d,
+        badgeBg: full ? '#163667' : '#DFF2FD', badgeFg: full ? '#FFFFFF' : '#163667',
+        open: () => this.setState({ cat: i, les: null }) };
+    });
+    const ci = s.cat;
+    const cat = ci === null ? cats[0] : cats[ci];
+    const lessons = ci === null ? [] : C[ci].L.map((l, j) => {
+      const isDone = !!s.done[ci + '-' + j];
+      return { n: l[0], where: where(l[1]), mark: isDone ? '✓' : String(j + 1),
+        dotBg: isDone ? '#163667' : '#FFFFFF', dotFg: isDone ? '#FFFFFF' : '#163667',
+        open: () => this.setState({ les: j }) };
+    });
+    const lj = s.les;
+    const raw = ci !== null && lj !== null ? C[ci].L[lj] : C[0].L[0];
+    const key = ci + '-' + lj;
+    const isDone = !!s.done[key];
+    const last = ci !== null && lj === C[ci].L.length - 1;
+    return {
+      showList: ci === null,
+      showCat: ci !== null && lj === null,
+      showLesson: ci !== null && lj !== null,
+      cats, cat, lessons,
+      lesson: { n: raw[0], where: where(raw[1]), s: raw[2], c: raw[3] },
+      lessonNum: (lj || 0) + 1,
+      doneLabel: isDone ? 'Done ✓' : 'Mark done',
+      doneBg: isDone ? '#DFF2FD' : '#FFFFFF',
+      doneFg: '#163667',
+      nextLabel: last ? 'Back to group' : 'Next lesson',
+      toList: () => this.setState({ cat: null, les: null }),
+      toCat: () => this.setState({ les: null }),
+      toggleDone: () => this.setState({ done: { ...s.done, [key]: !isDone } }),
+      nextLesson: () => this.setState({ les: last ? null : lj + 1, done: { ...s.done, [key]: true } })
+    };
+  }
+}
+</script>
+</body>
+</html>

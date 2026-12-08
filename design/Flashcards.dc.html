@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flashcards</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#163667}a:hover{color:#102A52}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0F0F0; font-family: Inter, system-ui, sans-serif; color: #0C0C0C; display: flex; flex-direction: column; overflow: hidden">
+<header style="padding: 52px 20px 8px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<a href="Main.dc.html" style="font-size: 15px; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center">‹ Home</a>
+<button aria-label="Read card aloud" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #CCCCCC; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#163667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Severity and timeframes</h1>
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="flex: 1; height: 6px; background: #D6DADD; border-radius: 3px"><div style="width: {{pct}}; height: 6px; background: #163667; border-radius: 3px"></div></div>
+<span style="font-size: 13px; color: #194862">Card {{num}} of {{total}}</span>
+</div>
+</header>
+<main style="flex: 1; padding: 12px 20px 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #FFFFFF; border: 1px solid #D6DADD; border-radius: 20px; padding: 24px; min-height: 340px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 6px 18px rgba(22,54,103,0.06)">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #194862">{{side}}</span>
+<sc-if value="{{flipped}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.35; color: #163667; font-weight: 700">{{card.a}}</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{card.more}}</p>
+<span style="margin-top: auto; font-size: 12px; color: #194862">Source: {{card.src}}</span>
+</sc-if>
+<sc-if value="{{front}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.35; font-weight: 700">{{card.q}}</p>
+<span style="margin-top: auto; font-size: 13px; color: #194862">Think of your answer, then flip.</span>
+</sc-if>
+</div>
+<sc-if value="{{front}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{flip}}" style="min-height: 52px; border: 0; border-radius: 12px; background: #163667; color: #FFFFFF; font-size: 16px; font-weight: 600; font-family: Inter, sans-serif">Flip card</button>
+</sc-if>
+<sc-if value="{{flipped}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button onClick="{{again}}" style="min-height: 52px; border: 1px solid #B4490F; border-radius: 12px; background: #FFFFFF; color: #B4490F; font-size: 16px; font-weight: 600; font-family: Inter, sans-serif">Study again</button>
+<button onClick="{{gotIt}}" style="min-height: 52px; border: 0; border-radius: 12px; background: #163667; color: #FFFFFF; font-size: 16px; font-weight: 600; font-family: Inter, sans-serif">Got it</button>
+</div>
+</sc-if>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #194862">
+<span>Got it: {{known}}</span><span>Study again: {{review}}</span>
+</div>
+</main>
+<nav aria-label="Main" style="display: flex; justify-content: space-around; align-items: center; height: 76px; border-top: 1px solid #D6DADD; background: #FFFFFF; padding-bottom: 10px; box-sizing: border-box">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="Lessons.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>Learn</a>
+<a href="Flashcards.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #163667; font-size: 11px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Cards</a>
+<a href="Test.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>Tests</a>
+<a href="Print.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const CARDS = [
+  { q: 'A Severe deficiency is found in a Housing Choice Voucher unit. How long does the owner have to fix it?', a: '30 days', more: 'In public housing and multifamily, the same Severe item must be fixed within 24 hours.', src: '24 CFR 5.711; HUD NSPIRE terms' },
+  { q: 'Outlets within how many feet of a water source must be GFCI protected?', a: '6 feet', more: 'This is an affirmative requirement in the Unit, Inside, and Outside areas.', src: '24 CFR 5.703' },
+  { q: 'Name the three NSPIRE inspectable areas.', a: 'Unit, Inside, Outside', more: 'Inside covers common areas and building systems. Outside covers the site and building envelope.', src: 'NSPIRE final rule' },
+  { q: 'Does a Low deficiency fail a voucher (HCV) inspection?', a: 'No, it passes', more: 'In public housing and multifamily, Low items must still be fixed within 60 days.', src: 'NSPIRE standards notice' },
+  { q: 'What is the NSPIRE compliance deadline for voucher programs?', a: 'February 1, 2027', more: 'Smoke and carbon monoxide alarm standards already apply, regardless of the extension.', src: 'PIH 2026-18' }
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { i: 0, flipped: false, known: 0, review: 0 };
+  }
+  next(key) {
+    this.setState((s) => ({ i: (s.i + 1) % CARDS.length, flipped: false, [key]: s[key] + 1 }));
+  }
+  renderVals() {
+    const s = this.state;
+    return {
+      card: CARDS[s.i],
+      num: s.i + 1,
+      total: CARDS.length,
+      pct: Math.round(((s.i + 1) / CARDS.length) * 100) + '%',
+      flipped: s.flipped,
+      front: !s.flipped,
+      side: s.flipped ? 'ANSWER' : 'QUESTION',
+      known: s.known,
+      review: s.review,
+      flip: () => this.setState({ flipped: true }),
+      gotIt: () => this.next('known'),
+      again: () => this.next('review')
+    };
+  }
+}
+</script>
+</body>
+</html>

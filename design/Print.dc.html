@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Printables</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#163667}a:hover{color:#102A52}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0F0F0; font-family: Inter, system-ui, sans-serif; color: #0C0C0C; display: flex; flex-direction: column; overflow: hidden">
+<header style="padding: 52px 20px 8px; display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Print and study offline</h1>
+<div role="tablist" aria-label="Printable types" style="display: flex; gap: 6px; background: #D6DADD; border-radius: 12px; padding: 4px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="flex: 1; min-height: 40px; border: 0; border-radius: 9px; background: {{t.bg}}; color: #0C0C0C; font-size: 13px; font-weight: {{t.weight}}; font-family: Inter, sans-serif">{{t.label}}</button>
+</sc-for>
+</div>
+</header>
+<main style="flex: 1; overflow-y: auto; padding: 8px 20px 16px; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="Preview" style="background: #FFFFFF; border: 1px solid #CCCCCC; border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 6px 18px rgba(22,54,103,0.08)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #0C0C0C; padding-bottom: 6px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">Study sheet: Practice test 1</span>
+<span style="font-size: 11px; color: #194862">Letter · PDF</span>
+</div>
+<span style="font-size: 12px; font-weight: 600; color: #B4490F">MISSED · QUESTION 3</span>
+<p style="margin: 0; font-size: 12px; line-height: 1.45">An outlet sits 4 feet from the center of the kitchen sink. What must it have?</p>
+<p style="margin: 0; font-size: 12px; line-height: 1.45"><strong>Answer:</strong> GFCI protection. Required within 6 feet of a water source, measured from the center of the sink.</p>
+<span style="font-size: 11px; color: #194862">Source: 24 CFR 5.703 · Notes: ____________________</span>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="2">
+<div style="background: #FFFFFF; border: 1px solid #D6DADD; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#163667" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{it.title}}</span><span style="font-size: 12px; color: #194862">{{it.sub}}</span></div>
+<button aria-label="Print {{it.title}}" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #CCCCCC; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#163667" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></button>
+</div>
+</sc-for>
+</section>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button style="min-height: 48px; border-radius: 12px; border: 1px solid #163667; background: #FFFFFF; color: #163667; font-size: 15px; font-weight: 600; font-family: Inter, sans-serif">Save as PDF</button>
+<button style="min-height: 48px; border-radius: 12px; border: 0; background: #163667; color: #FFFFFF; font-size: 15px; font-weight: 600; font-family: Inter, sans-serif">Print</button>
+</div>
+</main>
+<nav aria-label="Main" style="display: flex; justify-content: space-around; align-items: center; height: 76px; border-top: 1px solid #D6DADD; background: #FFFFFF; padding-bottom: 10px; box-sizing: border-box">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="Lessons.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>Learn</a>
+<a href="Flashcards.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Cards</a>
+<a href="Test.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>Tests</a>
+<a href="Print.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #163667; font-size: 11px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const TABS = [
+  { label: 'From my tests', items: [
+    { title: 'Missed questions: Test 1', sub: 'Built from your answers' },
+    { title: 'Answer key: Test 1', sub: 'Every question, answer and source' }
+  ] },
+  { label: 'Checklists', items: [
+    { title: 'Unit affirmative requirements', sub: 'Tick-box list for walkthroughs' },
+    { title: 'Mock inspection form', sub: 'Unit, Inside, Outside sections' }
+  ] },
+  { label: 'Cheat sheets', items: [
+    { title: 'Severity and timeframes', sub: 'Public housing vs vouchers' },
+    { title: 'HQS to NSPIRE', sub: 'What changed, on one page' }
+  ] }
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 0 };
+  }
+  renderVals() {
+    const tab = this.state.tab;
+    return {
+      tabs: TABS.map((t, i) => ({
+        label: t.label,
+        on: i === tab ? 'true' : 'false',
+        bg: i === tab ? '#FFFFFF' : 'transparent',
+        weight: i === tab ? 600 : 500,
+        pick: () => this.setState({ tab: i })
+      })),
+      items: TABS[tab].items
+    };
+  }
+}
+</script>
+</body>
+</html>

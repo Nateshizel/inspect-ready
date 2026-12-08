@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Color palettes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E6B5A}a:hover{color:#0A5246}
+</style>
+</helmet>
+<div style="width: 2160px; height: 1150px; box-sizing: border-box; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #14201C; padding: 48px; display: flex; flex-direction: column; gap: 28px">
+<header style="display: flex; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px">Inspect Ready color palettes</h1>
+<p style="margin: 0; font-size: 16px; color: #55625D">Six options, same eight roles. Option 1 comes from HUD's NSPIRE page.</p>
+</div>
+<span style="font-size: 14px; color: #55625D">The screens now use palette 1, HUD NSPIRE</span>
+</header>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{palettes}}" as="p" hint-placeholder-count="5">
+<section style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; color: #55625D">{{p.num}}</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">{{p.name}}</h2>
+<span style="font-size: 14px; color: #55625D; min-height: 40px; line-height: 1.4">{{p.mood}}</span>
+</div>
+<div style="background: {{p.bg}}; border: 1px solid {{p.border}}; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; font-family: Inter, sans-serif">
+<div style="background: {{p.primary}}; color: {{p.onPrimary}}; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600">UP NEXT · FIRE AND LIFE SAFETY</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">Smoke alarms</span>
+</div>
+<div style="background: {{p.surface}}; border: 1px solid {{p.border}}; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 15px; font-weight: 600; color: {{p.text}}">Severity and timeframes</span>
+<span style="font-size: 13px; color: {{p.muted}}">Card 3 of 5 · Got it: 2</span>
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; color: {{p.accent}}; border: 1px solid {{p.accent}}; border-radius: 10px; padding: 2px 8px">1 to review</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<span style="min-height: 40px; border-radius: 10px; border: 1px solid {{p.primary}}; color: {{p.primaryText}}; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">Study again</span>
+<span style="min-height: 40px; border-radius: 10px; background: {{p.primary}}; color: {{p.onPrimary}}; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">Got it</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; border: 1px solid #DDE2DE; border-radius: 14px; overflow: hidden">
+<sc-for list="{{p.swatches}}" as="s" hint-placeholder-count="8">
+<div style="display: flex; align-items: center; gap: 12px; padding: 7px 12px; border-top: 1px solid #EDF0EE">
+<span style="width: 30px; height: 30px; border-radius: 8px; background: {{s.hex}}; border: 1px solid #CBD3CE; flex-shrink: 0"></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 600">{{s.role}}</span><span style="font-size: 11px; color: #55625D">{{s.use}}</span></span>
+<span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px; user-select: all">{{s.hex}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2160,"height":1150}}'>
+const USE = {
+  Background: 'Screen behind everything',
+  Surface: 'Cards and sheets',
+  Text: 'Headings and body',
+  Muted: 'Labels and hints',
+  Primary: 'Buttons and progress',
+  'On primary': 'Text on primary',
+  Accent: 'Warnings and review',
+  Border: 'Dividers and outlines'
+};
+const RAW = [
+  { name: 'HUD NSPIRE', mood: 'Taken from hud.gov/reac/nspire. Also on that page: links #005EBD, buttons #337AB7, gray band #C8CAC9. Warning orange is our addition.', bg: '#F0F0F0', surface: '#FFFFFF', text: '#0C0C0C', muted: '#194862', primary: '#163667', onPrimary: '#FFFFFF', accent: '#B4490F', border: '#D6DADD' },
+  { name: 'Field Teal', mood: 'Calm and trustworthy. The first draft look.', bg: '#F5F6F3', surface: '#FFFFFF', text: '#14201C', muted: '#55625D', primary: '#0E6B5A', onPrimary: '#FFFFFF', accent: '#B4490F', border: '#DDE2DE' },
+  { name: 'Civic Navy', mood: 'Official and steady, like a government form done right.', bg: '#F4F6FA', surface: '#FFFFFF', text: '#111827', muted: '#4B5563', primary: '#1E3A8A', onPrimary: '#FFFFFF', accent: '#B45309', border: '#D9DEE8' },
+  { name: 'Safety Orange', mood: 'High-visibility energy, like a hard hat and vest.', bg: '#FAF7F2', surface: '#FFFFFF', text: '#1F1A17', muted: '#5C534C', primary: '#C2410C', onPrimary: '#FFFFFF', accent: '#1D4ED8', border: '#E6DFD5' },
+  { name: 'Desert Sage', mood: 'Warm Arizona tones: sage, sand, and terracotta.', bg: '#F6F3EC', surface: '#FFFDF8', text: '#2A2620', muted: '#5F5A50', primary: '#4D6B3C', onPrimary: '#FFFFFF', accent: '#A4492B', border: '#E3DCCD' },
+  { name: 'Night Shift', mood: 'Dark mode. Easy on the eyes for late study.', bg: '#0F1715', surface: '#1A2522', text: '#EEF2F0', muted: '#A3B1AB', primary: '#6FCFB8', onPrimary: '#0F1715', accent: '#F3A06E', border: '#2C3A36' }
+];
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      palettes: RAW.map((p, i) => ({
+        ...p,
+        num: 'PALETTE ' + (i + 1),
+        primaryText: p.primary,
+        swatches: [
+          ['Background', p.bg], ['Surface', p.surface], ['Text', p.text], ['Muted', p.muted],
+          ['Primary', p.primary], ['On primary', p.onPrimary], ['Accent', p.accent], ['Border', p.border]
+        ].map(([role, hex]) => ({ role, hex, use: USE[role] }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#163667}a:hover{color:#102A52}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: {{t.bg}}; font-family: Inter, system-ui, sans-serif; color: {{t.ink}}; display: flex; flex-direction: column; overflow: hidden">
+<header style="padding: 52px 20px 10px; display: flex; flex-direction: column; gap: 6px">
+<a href="Main.dc.html" style="align-self: flex-start; font-size: 15px; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center; color: {{t.accent}}">‹ Dashboard</a>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Settings</h1>
+</header>
+<main style="flex: 1; overflow-y: auto; padding: 4px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+<section style="background: {{t.card}}; border: 1px solid {{t.line}}; border-radius: 16px; padding: 16px; display: flex; align-items: center; gap: 14px">
+<span style="width: 56px; height: 56px; border-radius: 28px; background: {{t.primary}}; color: {{t.onPrimary}}; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; display: flex; align-items: center; justify-content: center">N</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 17px; font-weight: 600">Nathan</span>
+<span style="font-size: 13px; color: {{t.muted}}">[your email]</span>
+<span style="font-size: 13px; color: {{t.muted}}">Inspector in training</span>
+</div>
+<button style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid {{t.line}}; background: transparent; color: {{t.accent}}; font-size: 14px; font-weight: 600; font-family: Inter, sans-serif">Edit</button>
+</section>
+<sc-for list="{{sections}}" as="sec" hint-placeholder-count="6">
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.05em; color: {{t.muted}}">{{sec.title}}</h2>
+<div style="background: {{t.card}}; border: 1px solid {{t.line}}; border-radius: 16px; display: flex; flex-direction: column">
+<sc-for list="{{sec.rows}}" as="r" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; border-top: {{r.divider}}">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 32px">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500; color: {{r.color}}">{{r.label}}</span><span style="font-size: 12px; color: {{t.muted}}">{{r.sub}}</span></span>
+<sc-if value="{{r.isToggle}}" hint-placeholder-val="{{ false }}">
+<button role="switch" aria-checked="{{r.ariaOn}}" aria-label="{{r.label}}" onClick="{{r.toggle}}" style="width: 52px; height: 32px; border-radius: 16px; border: 0; background: {{r.track}}; position: relative; flex-shrink: 0"><span style="position: absolute; top: 3px; left: {{r.knob}}; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></button>
+</sc-if>
+<sc-if value="{{r.isValue}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{r.toggle}}" style="min-height: 44px; border: 0; background: transparent; color: {{t.muted}}; font-size: 14px; font-family: Inter, sans-serif; display: flex; align-items: center; gap: 6px; padding: 0">{{r.value}} <span aria-hidden="true">›</span></button>
+</sc-if>
+</div>
+<sc-if value="{{r.isSeg}}" hint-placeholder-val="{{ false }}">
+<div role="radiogroup" aria-label="{{r.label}}" style="display: flex; gap: 4px; background: {{t.segBg}}; border-radius: 10px; padding: 4px">
+<sc-for list="{{r.segs}}" as="g" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{g.on}}" onClick="{{g.pick}}" style="flex: 1; min-height: 40px; border: 0; border-radius: 8px; background: {{g.bg}}; color: {{g.fg}}; font-size: 13px; font-weight: 600; font-family: Inter, sans-serif">{{g.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{r.isPick}}" hint-placeholder-val="{{ false }}">
+<div role="radiogroup" aria-label="{{r.label}}" style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{r.opts}}" as="o" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 2px solid {{o.ring}}; background: transparent; text-align: left; font-family: Inter, sans-serif; color: {{t.ink}}">
+<span aria-hidden="true" style="display: flex"><span style="width: 18px; height: 18px; border-radius: 9px; background: {{o.c1}}; border: 1px solid #9AA8BE"></span><span style="width: 18px; height: 18px; border-radius: 9px; background: {{o.c2}}; margin-left: -5px; border: 1px solid #9AA8BE"></span><span style="width: 18px; height: 18px; border-radius: 9px; background: {{o.c3}}; margin-left: -5px; border: 1px solid #9AA8BE"></span><span style="width: 18px; height: 18px; border-radius: 9px; background: {{o.c4}}; margin-left: -5px; border: 1px solid #9AA8BE"></span></span>
+<span style="flex: 1; font-size: 14px; font-weight: 600">{{o.name}}</span>
+<span style="font-size: 13px; font-weight: 700; color: {{t.accent}}">{{o.mark}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+<button style="min-height: 50px; border-radius: 12px; border: 1px solid {{t.line}}; background: {{t.card}}; color: {{t.ink}}; font-size: 15px; font-weight: 600; font-family: Inter, sans-serif">Sign out</button>
+<span style="font-size: 12px; color: {{t.muted}}; text-align: center">Inspect Ready 0.1 draft · Not affiliated with or endorsed by HUD</span>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const P = {
+  'HUD NSPIRE': { bg: '#F0F0F0', surface: '#FFFFFF', text: '#0C0C0C', muted: '#194862', primary: '#163667', onPrimary: '#FFFFFF', accent: '#B4490F', border: '#D6DADD' },
+  'Field Teal': { bg: '#F5F6F3', surface: '#FFFFFF', text: '#14201C', muted: '#55625D', primary: '#0E6B5A', onPrimary: '#FFFFFF', accent: '#B4490F', border: '#DDE2DE' },
+  'Civic Navy': { bg: '#F4F6FA', surface: '#FFFFFF', text: '#111827', muted: '#4B5563', primary: '#1E3A8A', onPrimary: '#FFFFFF', accent: '#B45309', border: '#D9DEE8' },
+  'Safety Orange': { bg: '#FAF7F2', surface: '#FFFFFF', text: '#1F1A17', muted: '#5C534C', primary: '#C2410C', onPrimary: '#FFFFFF', accent: '#1D4ED8', border: '#E6DFD5' },
+  'Desert Sage': { bg: '#F6F3EC', surface: '#FFFDF8', text: '#2A2620', muted: '#5F5A50', primary: '#4D6B3C', onPrimary: '#FFFFFF', accent: '#A4492B', border: '#E3DCCD' },
+  'HUD Night': { bg: '#0B1A33', surface: '#12284D', text: '#F0F0F0', muted: '#B9C7DD', primary: '#8DBDF0', onPrimary: '#0B1A33', accent: '#F3A06E', border: '#24406B', dark: true },
+  'Night Shift': { bg: '#0F1715', surface: '#1A2522', text: '#EEF2F0', muted: '#A3B1AB', primary: '#6FCFB8', onPrimary: '#0F1715', accent: '#F3A06E', border: '#2C3A36', dark: true }
+};
+const LIGHTS = ['HUD NSPIRE', 'Field Teal', 'Civic Navy', 'Safety Orange', 'Desert Sage'];
+const DARKS = ['HUD Night', 'Night Shift'];
+const SPEEDS = ['1x', '1.25x', '1.5x', '2x'];
+const TIMES = ['7:00 PM', '8:00 PM', '6:00 AM', '12:00 PM'];
+const tokens = (p) => ({ bg: p.bg, card: p.surface, ink: p.text, muted: p.muted, line: p.border, accent: p.dark ? p.primary : p.primary, primary: p.primary, onPrimary: p.onPrimary, segBg: p.dark ? p.border : p.border, segOn: p.surface, off: p.dark ? '#4A5F82' : '#A9B2BC', danger: p.accent });
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'Light', light: 'HUD NSPIRE', dark: 'HUD Night', textSize: 'Default', program: 'Vouchers', daily: true, time: 0, deadline: true, review: true, email: false, autoplay: true, speed: 0, wifi: true, captions: true };
+  }
+  renderVals() {
+    const s = this.state;
+    const active = s.mode === 'Dark' ? s.dark : s.light;
+    const t = tokens(P[active]);
+    const flip = (k) => () => this.setState({ [k]: !s[k] });
+    const tog = (label, sub, k) => ({ label, sub, isToggle: true, ariaOn: s[k] ? 'true' : 'false', track: s[k] ? t.primary : t.off, knob: s[k] ? '23px' : '3px', toggle: flip(k) });
+    const val = (label, sub, value, onTap, danger) => ({ label, sub, isValue: true, value, toggle: onTap || (() => {}), color: danger ? t.danger : t.ink });
+    const seg = (label, sub, k, opts) => ({ label, sub, isSeg: true, segs: opts.map((o) => ({ label: o, on: s[k] === o ? 'true' : 'false', bg: s[k] === o ? t.segOn : 'transparent', fg: s[k] === o ? t.ink : t.muted, pick: () => this.setState({ [k]: o }) })) });
+    const pick = (label, sub, k, names, extra) => ({ label, sub, isPick: true, opts: names.map((n) => { const p = P[n]; const on = s[k] === n; return { name: n, on: on ? 'true' : 'false', mark: on ? 'Selected' : '', ring: on ? t.primary : t.line, c1: p.bg, c2: p.primary, c3: p.accent, c4: p.text, pick: () => this.setState({ [k]: n, ...(extra || {}) }) }; }) });
+    const raw = [
+      { title: 'APPEARANCE', rows: [
+        seg('Mode', 'System follows your phone setting', 'mode', ['Light', 'Dark', 'System']),
+        pick('Light palette', 'Used in Light mode', 'light', LIGHTS, { mode: 'Light' }),
+        pick('Dark palette', 'Used in Dark mode', 'dark', DARKS, { mode: 'Dark' }),
+        seg('Text size', 'Bigger text for easier reading', 'textSize', ['Small', 'Default', 'Large'])
+      ] },
+      { title: 'REMINDERS', rows: [
+        tog('Daily study reminder', 'A nudge to do one lesson', 'daily'),
+        val('Reminder time', 'When the daily nudge arrives', TIMES[s.time], () => this.setState({ time: (s.time + 1) % TIMES.length })),
+        tog('Deadline countdown', 'Alerts as Feb 1, 2027 gets close', 'deadline'),
+        tog('Review missed questions', 'Bring back what you got wrong', 'review'),
+        tog('Weekly email summary', 'Your progress, once a week', 'email')
+      ] },
+      { title: 'LEARNING', rows: [
+        seg('Program focus', 'Changes which fix-it timeframes you see first', 'program', ['Vouchers', 'Public housing', 'Both']),
+        val('Certification goal', 'Pick the credential you are working toward', 'Not set'),
+        val('Daily goal', 'Lessons per day', '3 lessons')
+      ] },
+      { title: 'AUDIO AND VIDEO', rows: [
+        tog('Autoplay next lesson', '', 'autoplay'),
+        val('Playback speed', 'Default for audio and video', SPEEDS[s.speed], () => this.setState({ speed: (s.speed + 1) % SPEEDS.length })),
+        tog('Captions on videos', '', 'captions'),
+        tog('Download on Wi-Fi only', 'Saves your phone data', 'wifi')
+      ] },
+      { title: 'ACCOUNT', rows: [
+        val('Email', '', '[your email]'),
+        val('Password', '', 'Change'),
+        val('Organization', 'Optional', '[not set]')
+      ] },
+      { title: 'PRIVACY AND DATA', rows: [
+        val('Export my progress', 'Download a copy of your scores', ''),
+        val('Delete account', 'Removes your account and progress', '', null, true)
+      ] },
+      { title: 'ABOUT', rows: [
+        val('Sources and disclaimers', 'Where every lesson comes from', ''),
+        val('Help and feedback', '', '')
+      ] }
+    ];
+    const sections = raw.map((sec) => ({ title: sec.title, rows: sec.rows.map((r, i) => ({ isToggle: false, isValue: false, isSeg: false, isPick: false, sub: '', color: t.ink, ...r, divider: i === 0 ? '0' : '1px solid ' + t.line })) }));
+    return { t, sections };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Practice test with walkthrough</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#163667}a:hover{color:#102A52}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F0F0F0; font-family: Inter, system-ui, sans-serif; color: #0C0C0C; display: flex; flex-direction: column; overflow: hidden">
+<header style="padding: 52px 20px 8px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<a href="Main.dc.html" style="font-size: 15px; font-weight: 600; text-decoration: none; min-height: 44px; display: flex; align-items: center">‹ Exit test</a>
+<button onClick="{{restartTut}}" style="min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #CCCCCC; background: #FFFFFF; font-size: 13px; font-weight: 600; color: #163667; font-family: Inter, sans-serif">Walkthrough</button>
+</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px">Practice test 1 · Unit standards</h1>
+<div style="display: flex; align-items: center; gap: 10px; outline: {{ringProgress}}; outline-offset: 4px; border-radius: 6px">
+<div style="flex: 1; height: 6px; background: #D6DADD; border-radius: 3px"><div style="width: 30%; height: 6px; background: #163667; border-radius: 3px"></div></div>
+<span style="font-size: 13px; color: #194862">Question 3 of 10</span>
+<span style="font-size: 12px; font-weight: 600; color: #B4490F; border: 1px solid #B4490F; border-radius: 10px; padding: 2px 8px">1 to review</span>
+</div>
+</header>
+<main style="flex: 1; overflow-y: auto; padding: 8px 20px 16px; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{tutOn}}" hint-placeholder-val="{{ true }}">
+<section aria-live="polite" style="background: #0C0C0C; color: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; color: #F3B48A">WALKTHROUGH · STEP {{stepNum}} OF 4</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.45">{{stepText}}</p>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<button onClick="{{skipTut}}" style="min-height: 44px; border: 0; background: transparent; color: #DFF2FD; font-size: 14px; font-family: Inter, sans-serif; padding: 0">Skip tutorial</button>
+<button onClick="{{nextTut}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #FFFFFF; color: #0C0C0C; font-size: 14px; font-weight: 600; font-family: Inter, sans-serif">{{nextLabel}}</button>
+</div>
+</section>
+</sc-if>
+<section style="background: #FFFFFF; border: 1px solid #D6DADD; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px; outline: {{ringScenario}}; outline-offset: 3px">
+<span style="font-size: 12px; font-weight: 600; color: #194862">SCENARIO · KITCHEN</span>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; line-height: 1.35; font-weight: 700">An outlet sits 4 feet from the center of the kitchen sink. What must it have?</p>
+</section>
+<div role="radiogroup" aria-label="Answer choices" style="display: flex; flex-direction: column; gap: 8px; outline: {{ringOptions}}; outline-offset: 3px; border-radius: 14px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+<button onClick="{{o.pick}}" role="radio" aria-checked="{{o.isSel}}" style="display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 0 14px; border-radius: 12px; border: 2px solid {{o.border}}; background: {{o.bg}}; text-align: left; font-family: Inter, sans-serif; color: #0C0C0C"><span style="width: 28px; height: 28px; border-radius: 14px; background: {{o.badgeBg}}; color: {{o.badgeFg}}; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0">{{o.letter}}</span><span style="font-size: 15px">{{o.text}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{showCheck}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{check}}" style="min-height: 52px; border: 0; border-radius: 12px; background: {{checkBg}}; color: #FFFFFF; font-size: 16px; font-weight: 600; font-family: Inter, sans-serif; outline: {{ringCheck}}; outline-offset: 3px">Check answer</button>
+</sc-if>
+<sc-if value="{{checked}}" hint-placeholder-val="{{ false }}">
+<section style="background: {{resultBg}}; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: {{resultFg}}">{{resultTitle}}</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">Outlets within 6 feet of a water source must be GFCI protected. Distance is measured from the center of the sink.</p>
+<span style="font-size: 12px; color: #194862">Source: 24 CFR 5.703</span>
+<button onClick="{{reset}}" style="min-height: 48px; border: 0; border-radius: 10px; background: #163667; color: #FFFFFF; font-size: 15px; font-weight: 600; font-family: Inter, sans-serif">Next question</button>
+</section>
+</sc-if>
+</main>
+<nav aria-label="Main" style="display: flex; justify-content: space-around; align-items: center; height: 76px; border-top: 1px solid #D6DADD; background: #FFFFFF; padding-bottom: 10px; box-sizing: border-box">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="Lessons.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>Learn</a>
+<a href="Flashcards.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Cards</a>
+<a href="Test.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #163667; font-size: 11px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>Tests</a>
+<a href="Print.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 56px; min-height: 44px; text-decoration: none; color: #194862; font-size: 11px; font-weight: 500"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Print</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const OPTIONS = ['A cover plate only', 'GFCI protection', 'Its own dedicated circuit', 'Nothing, it is over 3 feet away'];
+const CORRECT = 1;
+const STEPS = [
+  'Read the scenario like you are standing in the unit. The details, like distance, matter.',
+  'Pick one answer. You can change it until you tap Check.',
+  'Tap Check answer. You will see if you are right, why, and the HUD source.',
+  'Missed questions go to your printable study sheet. The badge up top counts them.'
+];
+const RING = '3px solid #B4490F';
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tut: 0, sel: null, checked: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const on = s.tut >= 0;
+    const options = OPTIONS.map((text, i) => {
+      const isSel = s.sel === i;
+      let border = isSel ? '#163667' : '#D6DADD';
+      let bg = '#FFFFFF';
+      if (s.checked && i === CORRECT) { border = '#163667'; bg = '#DFF2FD'; }
+      if (s.checked && isSel && i !== CORRECT) { border = '#B4490F'; bg = '#FBEDE4'; }
+      return {
+        text, letter: 'ABCD'[i], isSel: isSel ? 'true' : 'false', border, bg,
+        badgeBg: isSel ? '#163667' : '#E4E7EA', badgeFg: isSel ? '#FFFFFF' : '#0C0C0C',
+        pick: () => { if (!s.checked) this.setState({ sel: i, tut: s.tut === 1 ? 2 : s.tut }); }
+      };
+    });
+    const right = s.sel === CORRECT;
+    return {
+      tutOn: on,
+      stepNum: s.tut + 1,
+      stepText: on ? STEPS[s.tut] : '',
+      nextLabel: s.tut === 3 ? 'Start test' : 'Next',
+      ringScenario: s.tut === 0 ? RING : 'none',
+      ringOptions: s.tut === 1 ? RING : 'none',
+      ringCheck: s.tut === 2 ? RING : 'none',
+      ringProgress: s.tut === 3 ? RING : 'none',
+      options,
+      showCheck: !s.checked,
+      checkBg: s.sel === null ? '#9AA8BE' : '#163667',
+      checked: s.checked,
+      resultTitle: right ? 'Correct' : 'Not quite: the answer is B',
+      resultBg: right ? '#DFF2FD' : '#FBEDE4',
+      resultFg: right ? '#163667' : '#9A3D0B',
+      check: () => { if (s.sel !== null) this.setState({ checked: true, tut: s.tut === 2 ? 3 : s.tut }); },
+      reset: () => this.setState({ sel: null, checked: false }),
+      nextTut: () => this.setState({ tut: s.tut >= 3 ? -1 : s.tut + 1 }),
+      skipTut: () => this.setState({ tut: -1 }),
+      restartTut: () => this.setState({ tut: 0, sel: null, checked: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

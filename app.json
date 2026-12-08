@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Inspect Ready",
+    "slug": "inspect-ready",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.inspectready.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#163667",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.inspectready.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "Inspect Ready",
+      "themeColor": "#163667"
+    },
+    "scheme": "inspectready",
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "asyncRoutes": {
+            "web": false,
+            "default": false
+          }
+        }
+      ]
+    ]
+  }
+}
