@@ -1,4 +1,4 @@
-import { passFailQuestions, publicTimeframeQuestions, severityQuestions, type Question } from '@/domain/questionBank';
+import { passFailQuestions, publicTimeframeQuestions, severityQuestions, sourceText, type Question } from '@/domain/questionBank';
 import { AREAS } from '@/domain/types';
 import { AREA_NAME, SEVERITY_NAME, timeframe } from '@/domain/rules';
 import { DEFICIENCIES } from './deficiencies';
@@ -120,7 +120,7 @@ const DEFICIENCY_CARDS: Card[] = DEFICIENCIES.map((d) => {
     front: `${d.standard}, ${AREA_NAME[area]}: ${d.text} What severity?`,
     back: SEVERITY_NAME[sev],
     more: `Vouchers: ${timeframe('hcv', sev).fails ? `fail, fix within ${timeframe('hcv', sev).label}` : 'passes'}. Public housing: fix within ${timeframe('public', sev).label}.${others.length ? ` Other areas: ${others.join(', ')}.` : ''}`,
-    source: `${d.source.title}, ${d.source.locator}`,
+    source: sourceText(d),
   };
 });
 

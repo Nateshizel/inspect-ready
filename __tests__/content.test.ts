@@ -22,3 +22,17 @@ describe('HUD content review fixes', () => {
     expect(lesson('GFCI and AFCI protection').checks).toMatch(/Outside: every outlet needs GFCI/);
   });
 });
+
+describe('rows where the HCV checklist and the V3.0 standards disagree (follow the standards)', () => {
+  const { DEFICIENCY_BY_ID } = require('@/data/deficiencies');
+  it('makes the entry door self-closer Moderate in the Unit', () => {
+    expect(DEFICIENCY_BY_ID['door-entry-3'].hcv).toEqual({ unit: 'M', inside: 'M' });
+    expect(DEFICIENCY_BY_ID['door-entry-3'].note).toMatch(/checklist/);
+  });
+  it('adds Outside to the sprinkler component deficiency', () => {
+    expect(DEFICIENCY_BY_ID['sprinkler-assembly-2'].hcv).toEqual({ unit: 'LT', inside: 'LT', outside: 'LT' });
+  });
+  it('never prints "undefined" in a question source', () => {
+    expect(QUESTIONS.some((q) => q.source.includes('undefined'))).toBe(false);
+  });
+});

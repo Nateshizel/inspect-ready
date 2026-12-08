@@ -94,7 +94,7 @@ Not done yet:
 - No real audio or video (read-aloud via expo-speech stands in for audio).
 - No accounts, sync, or app store builds. Not needed for the personal-use phase.
 - Nathan has not yet confirmed the app runs on his own phone (see docs/PHONE-TEST.md).
-- Severity levels are the same in every program (confirmed by the Dec 8 HUD review, except 2 rows where the HCV checklist and standard V3.0 differ: entry door self-closer and sprinkler component; see the review's findings).
+- Severity levels are the same in every program (confirmed by the Dec 8 HUD review, except 2 rows where the HCV checklist and standard V3.0 differ: entry door self-closer and sprinkler component. Nathan chose Dec 8 to follow the standards; see STANDARD_OVERRIDES in src/data/deficiencies.ts).
 
 ## Next tasks (in order)
 
