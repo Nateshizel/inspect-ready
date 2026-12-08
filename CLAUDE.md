@@ -82,6 +82,7 @@ Done:
 - Working app code. TypeScript check passed and iOS and Android bundles built cleanly.
 - 73 lessons, 10 practice questions, 2 flashcard decks, 6 printables, full settings saved on device.
 
+- Dec 8 program toggle: Vouchers / Public housing switch (saved as settings.program). Public housing uses 24 CFR 5.711 deadlines, non-scored defects from the Scoring Notice (domain/scoring.ts NON_SCORED_IDS), a 1-unit score estimate in Practice inspection, and its own timeframe questions. Phone test checklist: docs/PHONE-TEST.md.
 - Dec 8 demo login: src/app/login.tsx, sample accounts in src/data/demoAccounts.ts (checked on device, not secure), Stack.Protected guards in _layout.tsx, Log out in Settings.
 - Dec 8 design refresh: Inter font (src/theme/fonts.ts), soft-shadow cards, tinted buttons, PageHeader/SearchField/IconBadge in ui.tsx, new Home hero, refreshed HUD palettes.
 - Dec 8 framework build: deficiency data layer (206 deficiencies, 63 standards) extracted from the HUD HCV checklist PDF with page sources; score calculator from the Final NSPIRE Scoring Notice (88 FR 43989) with tests; practice inspection; standards lookup; question bank grows from 10 to 550+ generated from the checklist; Tools tab replaces Print tab.
@@ -92,7 +93,8 @@ Not done yet:
 - Reminder settings are saved but no phone notifications are sent yet.
 - No real audio or video (read-aloud via expo-speech stands in for audio).
 - No accounts, sync, or app store builds. Not needed for the personal-use phase.
-- Nathan has not yet confirmed the app runs on his own phone.
+- Nathan has not yet confirmed the app runs on his own phone (see docs/PHONE-TEST.md).
+- Severity levels are the same in every program (confirmed by the Dec 8 HUD review, except 2 rows where the HCV checklist and standard V3.0 differ: entry door self-closer and sprinkler component; see the review's findings).
 
 ## Next tasks (in order)
 

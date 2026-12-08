@@ -25,6 +25,21 @@ export const MAX_SAMPLE = 32;
 /** Scores of 30 or less are referred to HUD's Departmental Enforcement Center. */
 export const ENFORCEMENT_REFERRAL_SCORE = 30;
 
+/**
+ * Not scored, per the Final Scoring Notice, section IV.D (they still must be fixed on time):
+ * all smoke alarm and carbon monoxide alarm deficiencies, only the call-for-aid "blocked or pull cord
+ * higher than 6 inches" deficiency, and only the handrail "missing" and "not installed where required"
+ * deficiencies. Fire labeled doors, guardrails, and the new affirmative requirements are scored as of
+ * October 1, 2026 (FR Doc 2026-19881), so they are not on this list. Confirmed by the HUD review, Dec 8 2026.
+ */
+export const NON_SCORED_IDS = new Set([
+  'smoke-alarm-1', 'smoke-alarm-2', 'smoke-alarm-3',
+  'carbon-monoxide-1', 'carbon-monoxide-2', 'carbon-monoxide-3',
+  'call-for-aid-system-1',
+  'handrail-1', 'handrail-4',
+]);
+export const isNonScored = (deficiencyId: string) => NON_SCORED_IDS.has(deficiencyId);
+
 export type DefectCounts = Record<Severity, Record<Area, number>>;
 
 export const emptyCounts = (): DefectCounts => ({

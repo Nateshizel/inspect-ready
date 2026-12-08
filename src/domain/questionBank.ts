@@ -1,7 +1,7 @@
 // Builds practice questions from the deficiency data, so every generated question traces
 // to a line of HUD's checklist. Hand-written questions live in src/data/quiz.ts.
 import { AREA_NAME, SEVERITY_NAME, timeframe } from './rules';
-import { AREAS, SEVERITIES, type Deficiency } from './types';
+import { AREAS, SEVERITIES, type Deficiency, type Program } from './types';
 
 export type Question = {
   id: string;
@@ -13,6 +13,8 @@ export type Question = {
   source: string;
   /** Standard this question belongs to, for "weak areas" stats. */
   standardId?: string;
+  /** Only asked when studying this program. Leave out for questions true in every program. */
+  program?: Program;
 };
 
 const SEV_OPTIONS = SEVERITIES.map((s) => SEVERITY_NAME[s]);
@@ -29,10 +31,10 @@ export function severityQuestions(defs: Deficiency[]): Question[] {
       out.push({
         id: `sev:${d.id}:${area}`,
         scenario: `${d.standard} · ${AREA_NAME[area]}`,
-        prompt: `In a voucher inspection, you find this in the ${AREA_NAME[area]} area: "${shortText(d.text)}." What severity is it?`,
+        prompt: `During an inspection, you find this in the ${AREA_NAME[area]} area: "${shortText(d.text)}." What severity is it?`,
         options: SEV_OPTIONS,
         correct: SEVERITIES.indexOf(sev),
-        explain: `HUD lists it as ${SEVERITY_NAME[sev]} in the ${AREA_NAME[area]} area. For vouchers that means: ${tf.fails ? `fail, fix within ${tf.label}` : 'pass, no deadline'}.${d.affirmative.includes(area) ? ' It is also an affirmative habitability requirement.' : ''}`,
+        explain: `HUD lists it as ${SEVERITY_NAME[sev]} in the ${AREA_NAME[area]} area. Vouchers: ${tf.fails ? `fail, fix within ${tf.label}` : 'passes, no deadline'}. Public housing: fix within ${timeframe('public', sev).label}.${d.affirmative.includes(area) ? ' It is also an affirmative habitability requirement.' : ''}`,
         source: `${d.source.title}, ${d.source.locator}`,
         standardId: d.standardId,
       });
@@ -58,7 +60,36 @@ export function passFailQuestions(defs: Deficiency[]): Question[] {
       explain: `It is ${SEVERITY_NAME[sev]}. In the voucher program only Low deficiencies pass.`,
       source: `${d.source.title}, ${d.source.locator}`,
       standardId: d.standardId,
+      program: 'hcv',
     });
   }
   return out;
 }
+
+const PH_OPTIONS = ['24 hours', '30 days', '60 days'];
+
+/** "In public housing, how long does the owner have to fix this?" One per deficiency. */
+export function publicTimeframeQuestions(defs: Deficiency[]): Question[] {
+  const out: Question[] = [];
+  for (const d of defs) {
+    const area = AREAS.find((a) => d.hcv[a]);
+    if (!area) continue;
+    const sev = d.hcv[area]!;
+    const tf = timeframe('public', sev);
+    out.push({
+      id: `ph:${d.id}:${area}`,
+      scenario: `Public housing · ${d.standard}`,
+      prompt: `Public housing, ${AREA_NAME[area]} area: "${shortText(d.text)}." How long does the owner have to fix it?`,
+      options: PH_OPTIONS,
+      correct: PH_OPTIONS.indexOf(tf.label),
+      explain: `It is ${SEVERITY_NAME[sev]}. In public housing and multifamily: Life-Threatening and Severe 24 hours, Moderate 30 days, Low 60 days.`,
+      source: `${d.source.title}, ${d.source.locator}; 24 CFR 5.711`,
+      standardId: d.standardId,
+      program: 'public',
+    });
+  }
+  return out;
+}
+
+/** Questions for one program: shared ones plus that program's own. */
+export const forProgram = (qs: Question[], program: Program) => qs.filter((q) => !q.program || q.program === program);

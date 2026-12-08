@@ -15,6 +15,15 @@ export const PROGRAM_NAME: Record<Program, string> = {
   public: 'Public housing and multifamily',
 };
 
+export const PROGRAM_SHORT: Record<Program, string> = { hcv: 'Vouchers', public: 'Public housing' };
+
+/**
+ * Severity levels are set per deficiency in HUD's NSPIRE standards and are the same in every program.
+ * What changes by program is the correction timeframe and whether a unit passes or fails (HCV only).
+ * The levels in this app come from the HCV checklist; the content review checks them against the standards.
+ */
+export const SEVERITY_NOTE = 'Severity levels come from the HUD NSPIRE standards and apply in every program. Deadlines differ by program.';
+
 type Timeframe = { label: string; hours: number | null; fails: boolean };
 
 /**

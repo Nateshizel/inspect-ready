@@ -1,4 +1,4 @@
-import { passFailQuestions, severityQuestions, type Question } from '@/domain/questionBank';
+import { passFailQuestions, publicTimeframeQuestions, severityQuestions, type Question } from '@/domain/questionBank';
 import { AREAS } from '@/domain/types';
 import { AREA_NAME, SEVERITY_NAME, timeframe } from '@/domain/rules';
 import { DEFICIENCIES } from './deficiencies';
@@ -18,7 +18,7 @@ export const HANDWRITTEN: Question[] = [
     source: '24 CFR 5.703',
   },
   {
-    id: 'severe-hcv', scenario: 'Voucher unit',
+    id: 'severe-hcv', program: 'hcv', scenario: 'Voucher unit',
     prompt: 'You find a Severe deficiency in a Housing Choice Voucher unit. How long does the owner have to fix it?',
     options: ['24 hours', '30 days', '60 days', 'It does not need fixing'],
     correct: 1,
@@ -34,7 +34,7 @@ export const HANDWRITTEN: Question[] = [
     source: 'NSPIRE final rule',
   },
   {
-    id: 'low-hcv', scenario: 'Voucher unit',
+    id: 'low-hcv', program: 'hcv', scenario: 'Voucher unit',
     prompt: 'A voucher unit has only a Low deficiency. What is the result?',
     options: ['Fail', 'Pass', 'Fix within 24 hours', 'Re-inspect tomorrow'],
     correct: 1,
@@ -58,7 +58,7 @@ export const HANDWRITTEN: Question[] = [
     source: '24 CFR 5.703',
   },
   {
-    id: 'hcv-deadline', scenario: 'Program rules',
+    id: 'hcv-deadline', program: 'hcv', scenario: 'Program rules',
     prompt: 'What is the NSPIRE compliance deadline for voucher programs?',
     options: ['October 1, 2025', 'July 1, 2023', 'February 1, 2027', 'There is none'],
     correct: 2,
@@ -66,7 +66,7 @@ export const HANDWRITTEN: Question[] = [
     source: 'PIH 2026-18',
   },
   {
-    id: 'moderate-30', scenario: 'Public housing',
+    id: 'moderate-30', program: 'public', scenario: 'Public housing',
     prompt: 'In public housing, how long does the owner have to fix a Moderate deficiency?',
     options: ['24 hours', '30 days', '60 days', '90 days'],
     correct: 1,
@@ -74,7 +74,7 @@ export const HANDWRITTEN: Question[] = [
     source: '24 CFR 5.711',
   },
   {
-    id: 'proof-72', scenario: 'After the inspection',
+    id: 'proof-72', program: 'public', scenario: 'After the inspection',
     prompt: 'In public housing and multifamily, owners must upload proof of 24-hour fixes within how long in total?',
     options: ['24 hours', '48 hours', '72 hours', '7 days'],
     correct: 2,
@@ -92,7 +92,7 @@ export const HANDWRITTEN: Question[] = [
 ];
 
 /** Every question the app can ask: hand-written ones first, then ones built from HUD's checklist. */
-export const QUESTIONS: Question[] = [...HANDWRITTEN, ...severityQuestions(DEFICIENCIES), ...passFailQuestions(DEFICIENCIES)];
+export const QUESTIONS: Question[] = [...HANDWRITTEN, ...severityQuestions(DEFICIENCIES), ...passFailQuestions(DEFICIENCIES), ...publicTimeframeQuestions(DEFICIENCIES)];
 export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 
 export type Card = { id: string; front: string; back: string; more?: string; source: string };
@@ -119,7 +119,7 @@ const DEFICIENCY_CARDS: Card[] = DEFICIENCIES.map((d) => {
     id: `def-${d.id}`,
     front: `${d.standard}, ${AREA_NAME[area]}: ${d.text} What severity?`,
     back: SEVERITY_NAME[sev],
-    more: `Vouchers: ${timeframe('hcv', sev).fails ? `fail, fix within ${timeframe('hcv', sev).label}` : 'passes'}.${others.length ? ` Other areas: ${others.join(', ')}.` : ''}`,
+    more: `Vouchers: ${timeframe('hcv', sev).fails ? `fail, fix within ${timeframe('hcv', sev).label}` : 'passes'}. Public housing: fix within ${timeframe('public', sev).label}.${others.length ? ` Other areas: ${others.join(', ')}.` : ''}`,
     source: `${d.source.title}, ${d.source.locator}`,
   };
 });

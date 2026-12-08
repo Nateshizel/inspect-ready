@@ -1,23 +1,25 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { AreaSeverities, SeverityBadge } from '@/components/nspire';
+import { AreaSeverities, ProgramToggle, SeverityBadge } from '@/components/nspire';
 import { Button, Card, H2, Label, Row, Screen, SearchField, Segmented, Txt } from '@/components/ui';
 import { DEFICIENCY_BY_ID, searchDeficiencies } from '@/data/deficiencies';
-import { evaluateHcvInspection, type Finding } from '@/domain/inspection';
-import { AREA_NAME, SEVERITY_NAME } from '@/domain/rules';
+import { evaluateInspection, type Finding } from '@/domain/inspection';
+import { AREA_NAME, RULE_SOURCES, SEVERITY_NAME } from '@/domain/rules';
 import type { Area } from '@/domain/types';
-import { useTheme } from '@/state/AppState';
+import { useProgram, useTheme } from '@/state/AppState';
 
 // Practice voucher (HCV) inspection. Nothing here is saved, and there are no address or
 // tenant fields on purpose: no real participant information goes in the app (CLAUDE.md rule 4).
 export default function PracticeInspection() {
   const { c } = useTheme();
+  const { program } = useProgram();
   const [area, setArea] = useState<Area>('unit');
   const [q, setQ] = useState('');
   const [findings, setFindings] = useState<Finding[]>([]);
 
-  const result = useMemo(() => evaluateHcvInspection(findings, DEFICIENCY_BY_ID), [findings]);
+  const result = useMemo(() => evaluateInspection(program, findings, DEFICIENCY_BY_ID), [program, findings]);
+  const isPublic = program === 'public';
   const options = useMemo(() => searchDeficiencies(q).filter((d) => d.hcv[area]).slice(0, q.trim() ? 40 : 12), [q, area]);
   const has = (id: string) => findings.some((f) => f.deficiencyId === id && f.area === area);
   const toggle = (id: string) =>
@@ -27,13 +29,14 @@ export default function PracticeInspection() {
 
   return (
     <Screen edges={[]}>
-      <Txt muted>Pretend you are inspecting a voucher unit. Pick an area, add what you find, and the result updates as you go. Practice only: nothing is saved.</Txt>
+      <Txt muted>Pretend you are inspecting one unit and its building. Pick an area, add what you find, and the result updates as you go. Practice only: nothing is saved.</Txt>
+      <ProgramToggle />
 
       <Card style={{ borderColor: findings.length === 0 ? c.border : result.pass ? c.primary : c.accent, borderWidth: 2 }}>
-        <Label>RESULT</Label>
+        <Label>{isPublic ? 'Score estimate (1-unit sample)' : 'Unit result'}</Label>
         <Row style={{ justifyContent: 'space-between' }}>
           <Txt size={30} weight="700" color={findings.length === 0 ? c.muted : result.pass ? c.primary : c.accent}>
-            {findings.length === 0 ? 'Nothing yet' : result.pass ? 'Pass' : 'Fail'}
+            {findings.length === 0 ? 'Nothing yet' : isPublic && result.score ? `${result.score.score} · ${result.pass ? 'Pass' : 'Fail'}` : result.pass ? 'Pass' : 'Fail'}
           </Txt>
           <Txt size={13} muted>{findings.length} found</Txt>
         </Row>
@@ -44,7 +47,10 @@ export default function PracticeInspection() {
             ))}
           </Row>
         )}
-        {findings.length > 0 && !result.pass && <Txt size={13} muted>In the voucher program, any Life-Threatening, Severe, or Moderate deficiency fails the unit.</Txt>}
+        {findings.length > 0 && !isPublic && !result.pass && <Txt size={13} muted>In the voucher program, any Life-Threatening, Severe, or Moderate deficiency fails the unit.</Txt>}
+        {findings.length > 0 && isPublic && result.score && (
+          <Txt size={13} muted>Public housing is scored, not passed or failed per unit. This treats your findings as a 1-unit sample, so one serious item moves the score a lot. Use the Score calculator for a full property.{result.score.unitThresholdFailed ? ' Unit defects reached the 30-point threshold, so the property fails.' : ''}</Txt>
+        )}
       </Card>
 
       {result.findings.length > 0 && (
@@ -58,7 +64,7 @@ export default function PracticeInspection() {
                   <SeverityBadge severity={f.severity} short />
                 </Row>
                 <Txt size={14}>{f.deficiency.text}</Txt>
-                <Txt size={13} muted>{f.dueDate ? `Fix within ${f.dueLabel}, by ${fmt(f.dueDate)}` : 'Low: passes, no deadline'}</Txt>
+                <Txt size={13} muted>{f.dueDate ? `Fix within ${f.dueLabel}, by ${fmt(f.dueDate)}` : 'Low: passes, no deadline'}{f.nonScored ? ' · not scored' : ''}</Txt>
               </View>
             ))}
           </Card>
@@ -89,7 +95,7 @@ export default function PracticeInspection() {
         })}
         {options.length === 0 && <View style={{ padding: 14 }}><Txt muted>No {AREA_NAME[area]} deficiencies match.</Txt></View>}
       </Card>
-      <Txt size={12} muted>Severities and timeframes: HUD NSPIRE HCV/PBV Inspection Checklist. Study aid, not official guidance.</Txt>
+      <Txt size={12} muted>Severities: HUD NSPIRE HCV/PBV Inspection Checklist. Deadlines: {RULE_SOURCES[program].title}.{isPublic ? ' Score: Final NSPIRE Scoring Notice (2023).' : ''} Study aid, not official guidance.</Txt>
     </Screen>
   );
 }
