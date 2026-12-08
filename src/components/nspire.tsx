@@ -1,9 +1,9 @@
 // Shared NSPIRE pieces: severity badge, area tags, and a deficiency row.
 import { Pressable, View } from 'react-native';
-import { AREA_NAME, SEVERITY_NAME } from '@/domain/rules';
-import { AREAS, type Area, type Deficiency, type Severity } from '@/domain/types';
-import { useTheme } from '@/state/AppState';
-import { Txt } from './ui';
+import { AREA_NAME, PROGRAM_SHORT, SEVERITY_NAME, TIMEFRAMES } from '@/domain/rules';
+import { AREAS, SEVERITIES, type Area, type Deficiency, type Program, type Severity } from '@/domain/types';
+import { useProgram, useTheme } from '@/state/AppState';
+import { Segmented, Txt } from './ui';
 
 export function useSeverityColors() {
   const { c } = useTheme();
@@ -64,6 +64,32 @@ export function AreaFilter({ value, onChange }: { value: Area | 'all'; onChange:
             style={{ minHeight: 36, paddingHorizontal: 14, borderRadius: 18, justifyContent: 'center', borderWidth: 1, borderColor: on ? c.primary : c.border, backgroundColor: on ? c.primary : c.surface }}>
             <Txt size={13} weight="600" color={on ? c.onPrimary : c.text}>{o === 'all' ? 'All areas' : AREA_NAME[o]}</Txt>
           </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+/** Switch between Vouchers and Public housing. Saved in Settings, so every screen follows it. */
+export function ProgramToggle() {
+  const { program, setProgram } = useProgram();
+  return (
+    <Segmented label="Program" value={program} onChange={setProgram}
+      options={[{ value: 'hcv', label: PROGRAM_SHORT.hcv }, { value: 'public', label: PROGRAM_SHORT.public }]} />
+  );
+}
+
+/** One line per severity: what it means for deadlines in the chosen program. */
+export function TimeframeTable({ program }: { program: Program }) {
+  return (
+    <View style={{ gap: 6 }}>
+      {SEVERITIES.map((s) => {
+        const tf = TIMEFRAMES[program][s];
+        return (
+          <View key={s} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <View style={{ width: 132 }}><SeverityBadge severity={s} /></View>
+            <Txt size={14} style={{ flex: 1 }}>{tf.label}{program === 'hcv' ? (tf.fails ? ' · fails' : '') : ''}</Txt>
+          </View>
         );
       })}
     </View>

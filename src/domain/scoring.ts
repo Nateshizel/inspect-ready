@@ -25,6 +25,19 @@ export const MAX_SAMPLE = 32;
 /** Scores of 30 or less are referred to HUD's Departmental Enforcement Center. */
 export const ENFORCEMENT_REFERRAL_SCORE = 30;
 
+/**
+ * Deficiencies the Final Scoring Notice says are not scored (they still must be fixed in 24 hours):
+ * smoke alarm and carbon monoxide alarm defects, a blocked call-for-aid system or pull cord more than
+ * 6 inches off the floor, and handrail missing or not installed where required.
+ */
+export const NON_SCORED_IDS = new Set([
+  'smoke-alarm-1', 'smoke-alarm-2', 'smoke-alarm-3',
+  'carbon-monoxide-1', 'carbon-monoxide-2', 'carbon-monoxide-3',
+  'call-for-aid-system-1',
+  'handrail-1', 'handrail-4',
+]);
+export const isNonScored = (deficiencyId: string) => NON_SCORED_IDS.has(deficiencyId);
+
 export type DefectCounts = Record<Severity, Record<Area, number>>;
 
 export const emptyCounts = (): DefectCounts => ({

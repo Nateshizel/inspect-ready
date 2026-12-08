@@ -115,7 +115,7 @@ export default function SettingsScreen() {
 
       <Section title="LEARNING">
         <Item first label="Program focus" sub="Which fix-it timeframes you see first"
-          below={<Segmented label="Program focus" value={s.program} onChange={(v) => update({ program: v })} options={[{ value: 'vouchers', label: 'Vouchers' }, { value: 'public', label: 'Public housing' }, { value: 'both', label: 'Both' }]} />} />
+          below={<Segmented label="Program focus" value={s.program} onChange={(v) => update({ program: v })} options={[{ value: 'vouchers', label: 'Vouchers' }, { value: 'public', label: 'Public housing' }]} />} />
         <Item label="Daily goal" sub="Lessons per day" right={<Value text={`${s.dailyGoal} lessons`} onPress={() => update({ dailyGoal: cycle([1, 3, 5, 10], s.dailyGoal) })} />} />
         <Item label="Show walkthrough again" sub="Replays the test tutorial" right={<Value text={s.tutorialSeen ? 'Off' : 'On'} onPress={() => update({ tutorialSeen: !s.tutorialSeen })} />} />
       </Section>

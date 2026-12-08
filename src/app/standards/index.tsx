@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native';
 import { AreaFilter, DeficiencyRow, SeverityBadge } from '@/components/nspire';
 import { Card, Label, Row, Screen, SearchField, Txt } from '@/components/ui';
 import { STANDARDS, searchDeficiencies } from '@/data/deficiencies';
-import { SEVERITY_NAME } from '@/domain/rules';
+import { SEVERITY_NAME, SEVERITY_NOTE } from '@/domain/rules';
 import { SEVERITIES, type Area, type Severity } from '@/domain/types';
 import { useTheme } from '@/state/AppState';
 
@@ -35,7 +35,7 @@ export default function StandardsLookup() {
           </Pressable>
         ))}
       </Row>
-      <Txt size={12} muted>Severities are for the voucher (HCV) checklist. * marks an affirmative requirement.</Txt>
+      <Txt size={12} muted>{SEVERITY_NOTE} * marks an affirmative requirement. Open a standard to see deadlines.</Txt>
 
       {filtering ? (
         <>

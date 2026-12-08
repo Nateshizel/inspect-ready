@@ -2,8 +2,11 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Button, Card, H1, H2, IconBadge, Label, PageHeader, Pill, ProgressBar, Row, Screen, Txt } from '@/components/ui';
+import { ProgramToggle } from '@/components/nspire';
 import { QUESTIONS, QUESTION_BY_ID, type Question } from '@/data/quiz';
-import { useApp, useTheme } from '@/state/AppState';
+import { forProgram } from '@/domain/questionBank';
+import { PROGRAM_SHORT } from '@/domain/rules';
+import { useApp, useProgram, useTheme } from '@/state/AppState';
 
 type Mode = 'practice' | 'exam' | 'missed';
 
@@ -34,6 +37,7 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 export default function Test() {
   const { c } = useTheme();
   const { settings, progress, update, saveTest } = useApp();
+  const { program } = useProgram();
   const params = useLocalSearchParams<{ mode?: string }>();
   const [mode, setMode] = useState<Mode | null>(null);
   const [qs, setQs] = useState<Question[]>([]);
@@ -50,7 +54,8 @@ export default function Test() {
   const missedQs = progress.missed.map((id) => QUESTION_BY_ID[id]).filter(Boolean);
 
   const start = (m: Mode) => {
-    const list = m === 'exam' ? shuffle(QUESTIONS).slice(0, EXAM_SIZE) : m === 'missed' ? missedQs : shuffle(QUESTIONS).slice(0, PRACTICE_SIZE);
+    const pool = forProgram(QUESTIONS, program);
+    const list = m === 'exam' ? shuffle(pool).slice(0, EXAM_SIZE) : m === 'missed' ? missedQs : shuffle(pool).slice(0, PRACTICE_SIZE);
     if (!list.length) return;
     setMode(m); setQs(list); setQi(0); setSel(null); setChecked(false); setAnswers([]); setFinished(false);
     setSecondsLeft(list.length * SECONDS_PER_QUESTION);
@@ -85,7 +90,8 @@ export default function Test() {
   if (!mode) {
     return (
       <Screen>
-        <PageHeader title="Tests" sub={`${QUESTIONS.length} questions in the bank, each with a HUD source. Every test draws a new mix.`} />
+        <PageHeader title="Tests" sub={`${forProgram(QUESTIONS, program).length} questions for ${PROGRAM_SHORT[program].toLowerCase()}, each with a HUD source. Every test draws a new mix.`} />
+        <ProgramToggle />
         {MODES.map((m) => {
           const disabled = m.mode === 'missed' && missedQs.length === 0;
           return (

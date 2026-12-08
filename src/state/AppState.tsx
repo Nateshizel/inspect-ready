@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useColorScheme } from 'react-native';
 import { checkLogin } from '@/data/demoAccounts';
+import type { Program as DomainProgram } from '@/domain/types';
 import { PALETTES, type Palette } from '@/theme/palettes';
 
 /** Who is signed in. Demo only: checked against sample accounts on this device. */
@@ -9,7 +10,7 @@ export type Session = { email: string; name: string; role: string; signedInAt: s
 
 export type Mode = 'light' | 'dark' | 'system';
 export type TextSize = 'small' | 'default' | 'large';
-export type Program = 'vouchers' | 'public' | 'both';
+export type Program = 'vouchers' | 'public';
 
 export type Settings = {
   name: string;
@@ -119,6 +120,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setSettings({ ...DEFAULT_SETTINGS, ...saved.settings });
         const p = { ...DEFAULT_PROGRESS, ...saved.progress };
         p.cards = p.cards ?? {};
+        // 'both' was an older option; vouchers is the default view now.
+        setSettings((st) => ((st.program as string) === 'both' ? { ...st, program: 'vouchers' } : st));
         if (p.lastStudyDay !== today()) p.todayCount = 0;
         setProgress(p);
       })
@@ -189,6 +192,14 @@ export function useApp() {
 }
 
 export type Theme = { c: Palette; isDark: boolean; fs: (size: number) => number };
+
+/** The program the user is studying, as the domain code names it. */
+export function useProgram() {
+  const { settings, update } = useApp();
+  const program: DomainProgram = settings.program === 'public' ? 'public' : 'hcv';
+  const setProgram = (p: DomainProgram) => update({ program: p === 'public' ? 'public' : 'vouchers' });
+  return { program, setProgram };
+}
 
 export function useTheme(): Theme {
   const { settings } = useApp();
