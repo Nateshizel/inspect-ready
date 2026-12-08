@@ -59,3 +59,25 @@ describe('program rules', () => {
     expect(ph.filter((q) => q.program === 'public').length).toBeGreaterThan(100);
   });
 });
+
+describe('non-scored list (Final Scoring Notice IV.D)', () => {
+  it('matches the confirmed list exactly', () => {
+    const ids = DEFICIENCIES.filter((d) => isNonScored(d.id)).map((d) => `${d.standard}: ${d.text}`);
+    expect(ids).toEqual([
+      'Call-For-Aid System: System is blocked, or pull cord is higher than 6 inches off the floor.',
+      'Carbon Monoxide: Carbon monoxide alarm is missing, not installed, or not installed in a proper location.',
+      'Carbon Monoxide: Carbon monoxide alarm is obstructed.',
+      'Carbon Monoxide: Carbon monoxide alarm does not produce an audio or visual alarm when tested.',
+      'Handrail: Handrail is missing.',
+      'Handrail: Handrail is not installed where required.',
+      'Smoke Alarm: Smoke alarm is not installed where required.',
+      'Smoke Alarm: Smoke alarm is obstructed.',
+      'Smoke Alarm: Smoke alarm does not produce an audio or visual alarm when tested.',
+    ]);
+    expect(DEFICIENCIES.filter((d) => d.standardId === 'smoke-alarm').every((d) => isNonScored(d.id))).toBe(true);
+    expect(DEFICIENCIES.filter((d) => d.standardId === 'carbon-monoxide').every((d) => isNonScored(d.id))).toBe(true);
+    for (const std of ['door-fire', 'guardrail', 'electrical-gfci-afci', 'minimum-electrical-and-lighting']) {
+      expect(DEFICIENCIES.filter((d) => d.standardId === std).some((d) => isNonScored(d.id))).toBe(false);
+    }
+  });
+});
