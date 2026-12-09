@@ -37,7 +37,7 @@ export const CATEGORIES: Category[] = [
         "title": "How fast it must be fixed",
         "areas": "",
         "simple": "Life-Threatening: 24 hours. Severe: 24 hours in public housing, 30 days for vouchers. Moderate: 30 days. Low: 60 days in public housing, and it passes for vouchers.",
-        "checks": "Always know which program the home is in before you judge the timeframe."
+        "checks": "Always know which program the home is in. Vouchers: Severe and Moderate items get 30 days or a PHA-approved extension. Public housing: a standard or HUD can set a different time, and HUD can approve a longer time for a permanent repair."
       },
       {
         "id": 4,
@@ -65,33 +65,33 @@ export const CATEGORIES: Category[] = [
         "title": "Smoke alarm",
         "areas": "UI",
         "simple": "A smoke alarm beeps loud when there is smoke, so people wake up and get out.",
-        "checks": "Is it there, in the right spot, not covered, and does it sound or flash when tested?"
+        "checks": "Is it there, in the right spot, not covered, and does it sound or flash when tested? Needed on each level, inside each bedroom, and within 21 feet of any bedroom door along the path of travel. If a door separates that alarm from the living area, add one on the living-area side. For vouchers, alarms must be hardwired or sealed 10-year battery units."
       },
       {
         "id": 1,
         "title": "Carbon monoxide alarm",
         "areas": "UI",
         "simple": "Carbon monoxide is a gas you cannot see or smell. This alarm warns you before it makes you sick.",
-        "checks": "Is it there where required, not blocked, and does it alarm when tested?"
+        "checks": "Is it there where required, not blocked, and does it alarm when tested? Needed near or in each bedroom when the home has a fuel-burning appliance or fireplace, is served by a furnace elsewhere, has a fuel-burning source elsewhere in the building, or is within one story of an attached garage. A missing alarm is a Unit item only."
       },
       {
         "id": 2,
         "title": "Fire extinguisher",
         "areas": "UIO",
         "simple": "A fire extinguisher sprays stuff that puts out small fires.",
-        "checks": "Is it where it belongs, ready to use, and not damaged?"
+        "checks": "Is it where it belongs, ready to use, and not damaged? A service tag over 1 year old fails. A gauge outside the green zone fails. Resident-owned extinguishers are not checked."
       },
       {
         "id": 3,
         "title": "Sprinkler assembly",
         "areas": "UIO",
         "simple": "Sprinklers on the ceiling spray water if there is a fire.",
-        "checks": "Look for sprinkler heads that are painted over, blocked, damaged, or leaking."
+        "checks": "Look for sprinkler heads that are painted over, blocked, damaged, or leaking. Anything within 18 inches of a sprinkler head fails. Paint or debris covering 75% or more of a head fails."
       },
       {
         "id": 4,
         "title": "Door: fire labeled",
-        "areas": "UIO",
+        "areas": "UI",
         "simple": "Some doors are built to slow a fire down. They have a special label.",
         "checks": "Does it close and latch by itself? Any holes or damage?"
       },
@@ -107,12 +107,12 @@ export const CATEGORIES: Category[] = [
         "title": "Fire escape",
         "areas": "O",
         "simple": "A fire escape is an outside stair or ladder for getting out during a fire.",
-        "checks": "Is it blocked, broken, or missing parts?"
+        "checks": "Are any parts broken or missing? A blocked fire escape, or a blocked window or door to it, is written up under Egress instead."
       },
       {
         "id": 7,
         "title": "Egress",
-        "areas": "UI",
+        "areas": "UIO",
         "simple": "Egress means a way out. Every home needs a clear way to get out in an emergency.",
         "checks": "Is the path or exit window blocked or hard to open?"
       },
@@ -121,14 +121,14 @@ export const CATEGORIES: Category[] = [
         "title": "Flammable and combustible items",
         "areas": "UIO",
         "simple": "Things that burn easily, like gas cans or oily rags, must stay away from heat.",
-        "checks": "Are they stored near heaters, stoves, or water heaters?"
+        "checks": "Are they stored near heaters, stoves, or water heaters? The distance that matters is 3 feet from a heater or a fuel-burning water heater."
       },
       {
         "id": 9,
         "title": "Call-for-aid system",
         "areas": "UI",
         "simple": "A call-for-aid is a cord or button people pull to get help, often in senior housing.",
-        "checks": "Does it work? Is it blocked or tied up where no one can reach it?"
+        "checks": "Does it work? Is it blocked or tied up where no one can reach it? The pull cord must reach within 6 inches of the floor."
       }
     ]
   },
@@ -149,7 +149,7 @@ export const CATEGORIES: Category[] = [
         "title": "GFCI and AFCI protection",
         "areas": "UIO",
         "simple": "GFCI and AFCI are safety switches. They shut power off fast to stop shocks and fires.",
-        "checks": "Outlets within 6 feet of water need GFCI. Press test, then reset. Does it trip?"
+        "checks": "Unit and Inside: outlets within 6 feet of a sink, tub, shower, faucet, or toilet in the same room need GFCI. Outside: every outlet needs GFCI. AFCI is not required, but test it if it is there. Outlets for big appliances and outlets inside a cabinet under the counter do not count. Press test, then reset."
       },
       {
         "id": 2,
@@ -163,14 +163,14 @@ export const CATEGORIES: Category[] = [
         "title": "Minimum outlets and lighting",
         "areas": "U",
         "simple": "Every room people live in needs two working outlets, or one outlet and a light fixed to the wall or ceiling.",
-        "checks": "Count the outlets and lights in each room people live in."
+        "checks": "Count the outlets and lights in each room people live in. Habitable rooms are rooms for living, sleeping, eating, or cooking. Bathrooms, halls, and closets do not count."
       },
       {
         "id": 4,
         "title": "Interior lighting",
         "areas": "UI",
         "simple": "Lights inside must turn on and be safely attached.",
-        "checks": "Do they work? Any hanging, broken, or missing parts?"
+        "checks": "Do they work? Any hanging, broken, or missing parts? Must-have: at least one permanent light fixture in the kitchen and one in the bathroom."
       },
       {
         "id": 5,
@@ -218,8 +218,8 @@ export const CATEGORIES: Category[] = [
         "id": 3,
         "title": "Drains",
         "areas": "UIO",
-        "simple": "Drains carry water away. They should not be clogged or broken.",
-        "checks": "Does water drain? Are covers or pipes missing or broken?"
+        "simple": "This standard is about floor drains and condensate drains (the drain line from an air conditioner or furnace).",
+        "checks": "Is a floor drain or condensate drain fully blocked? That is Moderate. Sink and tub drains are checked under Sink and Bathtub and Shower."
       },
       {
         "id": 4,
@@ -238,9 +238,9 @@ export const CATEGORIES: Category[] = [
       {
         "id": 0,
         "title": "Heating and cooling (HVAC)",
-        "areas": "UI",
+        "areas": "UIO",
         "simple": "HVAC means heating and cooling. Homes must stay warm enough in cold months.",
-        "checks": "Is there a permanent heater that works? Is it damaged or unsafe?"
+        "checks": "Is there a permanent heater that works? Is it damaged or unsafe? It depends on the season. October 1 to March 31: no working heat, or a room below 64°F, is Life-Threatening; 64 to 67.9°F is Severe. April 1 to September 30: missing or broken permanent heat is Moderate. Heating items do not apply in Hawaii, Puerto Rico, Guam, American Samoa, the U.S. Virgin Islands, or the Northern Mariana Islands."
       },
       {
         "id": 1,
@@ -275,7 +275,7 @@ export const CATEGORIES: Category[] = [
         "title": "Cooking appliance",
         "areas": "UI",
         "simple": "Every kitchen needs a stove or another way to cook food.",
-        "checks": "Do the burners and oven work? Any missing knobs or gas smells?"
+        "checks": "Do the burners and oven work? Any missing knobs or gas smells? A microwave counts as the main cooking appliance only if no range or oven was ever installed."
       },
       {
         "id": 1,
@@ -338,14 +338,14 @@ export const CATEGORIES: Category[] = [
         "title": "Interior walls",
         "areas": "UI",
         "simple": "Walls inside should be solid, with no big holes.",
-        "checks": "Look for holes, bulges, or loose pieces."
+        "checks": "Look for holes, bulges, or loose pieces. A hole over 2 inches across, or holes adding up to 6 by 6 inches on one wall, fails."
       },
       {
         "id": 1,
         "title": "Ceiling",
         "areas": "UI",
         "simple": "Ceilings should stay up and stay dry.",
-        "checks": "Look for holes, sagging, or water stains."
+        "checks": "Look for holes, sagging, or water stains. A hole over 2 inches across, or holes adding up to 6 by 6 inches, fails."
       },
       {
         "id": 2,
@@ -371,9 +371,9 @@ export const CATEGORIES: Category[] = [
       {
         "id": 5,
         "title": "Window",
-        "areas": "UIO",
+        "areas": "UI",
         "simple": "Windows let in light and air, and they must lock.",
-        "checks": "Does it open, close, and lock? Is the glass cracked or broken?"
+        "checks": "Does it open, close, and lock? Is the glass cracked or broken? Windows not designed to open or lock are exempt. A screen hole of 1 inch or more fails."
       },
       {
         "id": 6,
@@ -401,21 +401,21 @@ export const CATEGORIES: Category[] = [
         "title": "Handrail",
         "areas": "UIO",
         "simple": "A handrail is what you hold when you walk up and down stairs.",
-        "checks": "Is it there when needed and tightly attached?"
+        "checks": "Is it there when needed and tightly attached? Needed at 4 or more risers, and on ramps that rise more than 6 inches. Height is 28 to 42 inches."
       },
       {
         "id": 2,
         "title": "Guardrail",
         "areas": "UIO",
         "simple": "A guardrail stops people from falling off high edges, like balconies.",
-        "checks": "Is it there where needed, strong, and not loose?"
+        "checks": "Is it there where needed, strong, and not loose? Needed where a walking surface is more than 30 inches above the ground. A missing guardrail is Life-Threatening."
       },
       {
         "id": 3,
         "title": "Trip hazard",
         "areas": "UIO",
         "simple": "A trip hazard is anything that sticks up and can make you fall.",
-        "checks": "Look for raised edges in floors and walkways."
+        "checks": "Look for raised edges in floors and walkways. It counts at a 3/4 inch change in height or a 2 inch gap."
       },
       {
         "id": 4,
@@ -436,7 +436,7 @@ export const CATEGORIES: Category[] = [
         "title": "Mold-like substance",
         "areas": "UI",
         "simple": "Mold is a fuzzy growth that comes from wetness. It can make people sick.",
-        "checks": "Look for spots on walls and ceilings, then find the water causing it."
+        "checks": "Look for spots on walls and ceilings, then find the water causing it. Add up the area in each room. In a Unit: more than 4 square inches is Moderate, more than 1 square foot is Severe, more than 9 square feet is Life-Threatening."
       },
       {
         "id": 1,
@@ -450,14 +450,14 @@ export const CATEGORIES: Category[] = [
         "title": "Lead-based paint hazards",
         "areas": "UIO",
         "simple": "Paint from before 1978 may have lead. Lead dust is very harmful to kids.",
-        "checks": "In older homes, look for peeling, chipping, or cracking paint."
+        "checks": "In older homes, look for peeling, chipping, or cracking paint. Over 2 square feet of bad paint per room inside, or over 20 square feet outside, is Severe. For housing built before 1978, paint repair follows the Lead Safe Housing Rule (30 days). Vouchers: only when a child under 6 lives there or is expected to. Project-based vouchers: whether or not there are children."
       },
       {
         "id": 3,
         "title": "Litter",
         "areas": "IO",
         "simple": "Trash lying around brings pests and can hurt people.",
-        "checks": "Look for garbage piled up in hallways or outside."
+        "checks": "Look for garbage piled up in hallways or outside. It counts at 10 or more small items in a 10 by 10 foot area, or any large thrown-away item."
       }
     ]
   },
@@ -576,7 +576,7 @@ export const CATEGORIES: Category[] = [
         "title": "Vouchers vs public housing",
         "areas": "",
         "simple": "Voucher homes pass or fail. Public housing and multifamily properties get a score.",
-        "checks": "Know which program you are inspecting before you start."
+        "checks": "Know which program you are inspecting before you start. A PHA can ask HUD to approve local variations (for example for local codes or climate) and can add Life-Threatening conditions. Approved variations are in the Administrative Plan."
       },
       {
         "id": 1,
@@ -590,7 +590,7 @@ export const CATEGORIES: Category[] = [
         "title": "After the inspection",
         "areas": "",
         "simple": "Owners get a list of problems and must fix them on time.",
-        "checks": "In public housing and multifamily, owners upload proof of 24-hour fixes within 72 hours."
+        "checks": "In public housing and multifamily, owners fix Life-Threatening and Severe items within 24 hours, then send proof within 2 business days after that deadline."
       },
       {
         "id": 3,
